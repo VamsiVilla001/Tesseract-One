@@ -1,6 +1,6 @@
 # ADR-006 — Frontend: Vue 3 + TypeScript SPA without frappe-ui
 
-Status: Accepted (deviation from handoff §4 recommendation)
+Status: Accepted (deviation from handoff §4 recommendation). Design-system section superseded by ADR-009.
 
 The handoff recommends Frappe UI. For Phase 0/1 a dependency-light Vue 3.5 + TypeScript + Vite SPA is used instead (Vue is the only runtime dependency), served by Frappe at `/tc` (`www/tc.py`, built assets under `public/frontend`). Reasons: smaller attack/maintenance surface while the permission model settles, no Tailwind pipeline, accessible semantic HTML by default. All data flows through whitelisted endpoints (`api/*`), CSRF-protected, errors surfaced with retry, no optimistic fake success. Frappe UI components can be adopted later without API changes.
 

@@ -6,6 +6,11 @@ app_email = "dev@example.invalid"
 app_license = "unlicensed"
 required_apps = []
 
+app_logo_url = "/assets/tesseract_central/brand/logomark.svg"
+app_include_css = ["/assets/tesseract_central/css/tc_brand.css"]
+app_include_js = ["/assets/tesseract_central/js/tc_desk.js?v=2"]  # bump v when the file changes: browsers cache it
+web_include_css = ["/assets/tesseract_central/css/tc_brand.css"]
+
 after_install = "tesseract_central.setup.install.after_install"
 after_migrate = "tesseract_central.setup.install.after_migrate"
 

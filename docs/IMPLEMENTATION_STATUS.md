@@ -5,7 +5,7 @@ Last updated: 2026-11-26 · Verified on: Frappe v15.128.0, MariaDB 11.8, Python 
 ## Test evidence
 | Suite | Result |
 |---|---|
-| Backend (`./tc.ps1 test`) | **186 tests pass** (settings API 8, configuration 11, lifecycle 28, visibility matrix 22, org/identity 28, dependencies 11, workflow config 8, portal isolation 13, import 13, hardening 9, Slice 3: business time 5, SLA 9, escalation 6, attachments 6, portal write 9) |
+| Backend (`./tc.ps1 test`) | **187 tests pass** (settings API 8, configuration 11, lifecycle 28, visibility matrix 22, org/identity 28, dependencies 11, workflow config 8, portal isolation 13, import 13, hardening 9, Slice 3: business time 5, SLA 9, escalation 6, attachments 6, portal write 9) |
 | Scale benchmark (ADR-007, 500k synthetic tickets) | list ~90–150 ms, My Work ~45–90 ms, search ~5–10 ms, document check 0.5 ms after index/query/cache hardening |
 | Real concurrency (`tests/concurrency_check.py`, parallel connections) | pass: 3 racing same-version assigns → 1 commit + 2 conflicts; 4 racing creates with one `request_key` → 1 ticket |
 | Frontend | `vue-tsc` typecheck + Vite build pass; 6 Vitest unit tests (API client, theme) pass; light and dark themes verified in the browser |
@@ -43,7 +43,7 @@ Last updated: 2026-11-26 · Verified on: Frappe v15.128.0, MariaDB 11.8, Python 
 - Scheduler jobs (SLA sweep, escalations, outbox) were exercised by tests calling them directly; the Frappe scheduler itself is disabled on the dev sites.
 - Notification delivery is in-app only; email/Slack are M11.
 - Benchmark covers 500k tickets single-user; concurrent load and 1M+ not measured (ADR-007).
-- UI uses the Tesseract Design System tokens; form/table/button styles are derived (no such components in the system) and Transducer needs a web-font licence decision (ADR-006).
+- UI uses the "T - Design Workspace" Figma system (ADR-009): header, buttons, fields, cards, breadcrumbs and light+dark modes come from the file; tables, chips, board and muted greys are derived. Transducer needs a web-font licence decision (ADR-006).
 - No load test, backup/restore test or accessibility audit yet (Phase 6).
 
 ## Decisions required (handoff §15 — unchanged, none block the synthetic MVP)

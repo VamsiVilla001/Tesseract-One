@@ -25,7 +25,7 @@ switch ($Command) {
     'migrate' { Bench 'bench --site tc.localhost migrate; bench --site test.localhost migrate' }
     'test' { Bench 'bench --site test.localhost run-tests --app tesseract_central' }
     'seed' { Bench 'bench --site tc.localhost execute tesseract_central.seed.synthetic.seed_dev' }
-    'serve' { Bench 'bench use tc.localhost; bench serve --port 8000' }
+    'serve' { Bench '(pgrep -f apps/frappe/socketio.js >/dev/null || nohup node apps/frappe/socketio.js > /home/frappe/socketio.log 2>&1 &); bench use tc.localhost; bench serve --port 8000' }  # realtime on :9000 keeps Desk from polling a missing socket
     'build-frontend' { Push-Location "$here/../../frontend"; npm install; npm run build; Pop-Location }
     'shell' { docker compose -f "$here/docker-compose.yml" exec bench bash }
     default { throw "unknown command $Command" }

@@ -49,6 +49,9 @@ def after_install():
     from tesseract_central.seed.loader import load_baseline_config
 
     load_baseline_config()
+    from tesseract_central.setup import branding
+
+    branding.apply()
     frappe.db.commit()
 
 
@@ -58,6 +61,9 @@ def after_migrate():
 
     load_settings()
     ensure_indexes()
+    from tesseract_central.setup import branding
+
+    branding.apply()
 
 
 def ensure_roles():

@@ -1,0 +1,14 @@
+/* Brand colours for Frappe-rendered pages (desk, /login, web forms): T - Design Workspace palette. */
+:root, [data-theme="light"] {
+  --primary: #7800ff;
+  --primary-color: #7800ff;
+  --btn-primary: #7800ff;
+  --text-on-blue: #f3f3f3;
+}
+.btn-primary, .btn-primary-light { background-color: #7800ff; border-color: #7800ff; color: #f3f3f3; border-radius: 0 }
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background-color: #1e0139 !important; border-color: #1e0139 !important; color: #f3f3f3 }
+.btn, .form-control, .page-card, .modal-content, .dropdown-menu { border-radius: 0 }
+a { color: #7800ff }
+/* hide leftover "Powered by / Built on Frappe" marks on public pages */
+.footer-powered, .web-footer .footer-powered, a[href*="frappe.io"], a[href*="frappeframework.com"] { display: none !important }
+.login-content .page-card-head img, .app-logo, .navbar-brand img { max-height: 32px; width: auto }

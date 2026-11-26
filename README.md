@@ -13,7 +13,7 @@ cd infrastructure/dev
 ./tc.ps1 build-frontend   # builds the SPA into the app's public folder
 ./tc.ps1 seed             # SYNTHETIC world (fictional people; real department labels, Draft)
 ./tc.ps1 serve            # http://tc.localhost:8000/tc  (log in as e.g. hod_eng_t@tc-synth.example; password printed by seed)
-./tc.ps1 test             # 186 backend tests
+./tc.ps1 test             # 187 backend tests
 ```
 
 Concurrency check against real parallel DB connections:

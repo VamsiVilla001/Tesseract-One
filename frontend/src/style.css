@@ -1,11 +1,17 @@
-/* Tesseract Design System (Figma: Tesseract-Design-System).
-   Tokens: Foundations / Color (3:17), Typography (4:2), Spacing & Effects (4:39).
-   Components adapted: Header (7:2), Breadcrumb (7:23), Chip (6:5), Stat (6:10), Result cell (7:79).
-   Manrope is bundled (@fontsource). Transducer is a licensed brand font: it is referenced from the
-   viewer's installed fonts via local() and is NOT redistributed; Manrope is the fallback. */
+/* Tesseract design system — "T - Design Workspace" (Figma y8EpmeN4pmtmvqeZnt2QgL, page "Web / Components").
+   Colours   : Immortal #7800FF, Mystic #1E0139, Gravity #00FFAE, Haven #001E14, Midnight 900 #0C0C0C / 800 #333, Wild sand #F3F3F3, error #D41313.
+   Type      : Transducer Extended Bold, uppercase, for headings and navigation; Manrope for text (xs 12, sm/base 14, lg 16, xl 20).
+   Components: header 60px with logomark, buttons (primary purple / secondary green, square, Manrope Medium 14), underline fields,
+               1px-bordered cards, breadcrumbs. Corners are square; the only round control is the circular icon button.
+   Light and dark are both defined by the file. Values marked "derived" (muted text, hairlines, light-theme green) are not in
+   the file and need design sign-off.
+   Manrope is bundled (@fontsource). Transducer is a licensed brand font: referenced from the viewer's installed fonts via
+   local() and NOT redistributed; Manrope is the fallback. */
+@import '@fontsource/manrope/400.css';
 @import '@fontsource/manrope/500.css';
 @import '@fontsource/manrope/600.css';
 @import '@fontsource/manrope/700.css';
+@import '@fontsource/manrope/800.css';
 
 @font-face { font-family: 'Transducer Extended'; font-weight: 400; src: local('Transducer Extended Regular'), local('Transducer-ExtendedRegular'); }
 @font-face { font-family: 'Transducer Extended'; font-weight: 500; src: local('Transducer Extended Medium'), local('Transducer-ExtendedMedium'); }
@@ -13,127 +19,145 @@
 @font-face { font-family: 'Transducer Extended'; font-weight: 900; src: local('Transducer Extended Black'), local('Transducer-ExtendedBlack'); }
 
 :root {
-  /* color — semantic tokens (dark mode) */
-  /* values read from the BGIS 2026 reference screen (Figma 3:11) */
-  --bg: #0c0b10; --surface-1: #121118; --warm: #0c0b10;
-  --fg-1: #efedf4; --fg-2: #d6d3de; --fg-3: #a6a3b1; --fg-4: #6f6c78; --dim: #3a3844;
-  --accent: #7800ff; --accent-text: #9d4eff; --violet-accent: #9d4eff; --green-accent: #00ffae; --live: #ff3b30;
-  --border-c: rgba(239,237,244,0.22); --border-faint: rgba(239,237,244,0.11);
-  --font-num: 'Transducer Extended', 'Transducer', 'Manrope', system-ui, sans-serif;
-  /* spacing scale */
+  /* palette (from the file) */
+  --immortal: #7800ff; --mystic: #1e0139; --gravity: #00ffae; --haven: #001e14;
+  --midnight-900: #0c0c0c; --midnight-800: #333333; --wild-sand: #f3f3f3; --error: #d41313;
+  /* semantic — dark mode */
+  --bg: var(--midnight-900); --surface-1: var(--midnight-900); --warm: var(--midnight-900);
+  --fg-1: var(--wild-sand); --fg-2: #d9d9d9; --fg-3: #a6a6a6; --fg-4: #7d7d7d; --dim: #3a3a3a;            /* fg-2..4 derived */
+  --accent: var(--immortal); --accent-text: var(--gravity); --violet-accent: var(--immortal); --green-accent: var(--gravity); --live: var(--error);
+  --border-c: var(--midnight-800); --border-faint: #262626;                                                  /* faint derived */
+  --on-primary: var(--wild-sand); --on-secondary: var(--midnight-900);
+  --btn-primary-hover: var(--mystic); --btn-secondary-hover: var(--haven);
+  --hatch: rgba(157, 78, 255, .45); --hatch-2: rgba(0, 255, 174, .35);
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='%23f3f3f3'%3E%3Cpath d='M5.2 7.5 10 12.3l4.8-4.8 1 1L10 14.3 4.2 8.5z'/%3E%3C/svg%3E");
+  /* spacing */
   --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
-  --r-pill: 999px;
-  /* effects */
-  --glow-violet-sm: 0 0 6px #7800ff99; --glow-violet-md: 0 0 10px #7800ffb2; --glow-live: 0 0 10px #ff3b30b2;
+  --r-pill: 999px; --r-box: 0;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05);
+  --glow-violet-sm: none; --glow-violet-md: none; --glow-live: none;                                          /* the file defines no glow */
   /* type */
   --font-body: 'Manrope', system-ui, 'Segoe UI', sans-serif;
   --font-display: 'Transducer Extended', 'Transducer', 'Manrope', system-ui, sans-serif;
-  --font-head: 'Manrope', system-ui, 'Segoe UI', sans-serif;  /* reference: headings, nav, buttons are Manrope; Transducer is for numerals/wordmark */
-  --r-box: 0;
+  --font-head: var(--font-display);
+  --font-num: var(--font-display);
   color-scheme: dark;
-  --hover: #ffffff05; --err-bg: #ff3b3014;
+  --hover: #ffffff08; --err-bg: transparent;
 }
 
-/* Light theme. The Figma file defines DARK semantic tokens only; these light values are derived from the
-   same palette (inverted neutrals, accent kept, text accents darkened to keep >= 4.5:1) and need design sign-off. */
 :root[data-theme='light'] {
-  --bg: #f3f3f3; --surface-1: #ffffff; --warm: #f3f3f3;
-  --fg-1: #0c0c0c; --fg-2: #2a2a26; --fg-3: #5c5c57; --fg-4: #85857f; --dim: #c9c7c0;
-  --accent: #7800ff; --accent-text: #5a00c2; --violet-accent: #7800ff; --green-accent: #00875c; --live: #d92d20;
-  --border-c: #d9d7d0; --border-faint: #e9e7e1;
-  --glow-violet-sm: 0 0 6px #7800ff55; --glow-violet-md: 0 0 10px #7800ff66; --glow-live: 0 0 10px #d92d2066;
-  --hover: #0000000a; --err-bg: #d92d2012;
+  --bg: var(--wild-sand); --surface-1: var(--wild-sand); --warm: var(--wild-sand);
+  --fg-1: var(--midnight-900); --fg-2: #333333; --fg-3: #595959; --fg-4: #777777; --dim: #cfcfcf;
+  --accent: var(--immortal); --accent-text: var(--immortal); --violet-accent: var(--immortal); --green-accent: #00875c; --live: var(--error);
+  --border-c: rgba(12, 12, 12, .55); --border-faint: rgba(12, 12, 12, .16);                                  /* derived */
+  --hatch: rgba(157, 78, 255, .5); --hatch-2: rgba(0, 255, 174, .35);
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='%230c0c0c'%3E%3Cpath d='M5.2 7.5 10 12.3l4.8-4.8 1 1L10 14.3 4.2 8.5z'/%3E%3C/svg%3E");
   color-scheme: light;
+  --hover: #0000000a;
 }
 
 * { box-sizing: border-box }
-body { margin: 0; background: var(--bg); color: var(--fg-1); font: 500 15px/1.5 var(--font-body) }
-.muted, legend { font-family: var(--font-head) } /* Body/Small */
-a { color: var(--accent-text); text-decoration: none } a:hover { color: var(--fg-1) }
+body { margin: 0; background: var(--bg); color: var(--fg-1); font: 500 14px/1.4 var(--font-body) }
+a { color: var(--accent-text); text-decoration: none } a:hover { text-decoration: underline }
+.muted, legend { color: var(--fg-3); font-size: 12px; line-height: 1.24 }                                      /* text/xs */
 
-/* headings */
-h2 { font: 700 31px/1.08 var(--font-head); letter-spacing: -.012em; margin: 0 0 var(--space-5) }          /* chapter head: Manrope Bold 31 / -0.372 */
-h3 { font: 700 12px/1.6 var(--font-head); letter-spacing: 1.92px; text-transform: uppercase; color: var(--fg-3); margin: 0 0 var(--space-3) }
-h3::before { content: '// '; color: var(--green-accent); letter-spacing: 0 }                              /* eyebrow: green "// " */
-.muted { color: var(--fg-3); font-size: 13px; line-height: 1.4 }                                         /* Meta/Base */
+/* headings — Transducer Extended Bold, uppercase */
+h2 { font: 700 28px/32px var(--font-display); text-transform: uppercase; margin: 0 0 var(--space-5) }          /* Title / M */
+h3 { font: 700 16px/20px var(--font-display); text-transform: uppercase; color: var(--fg-1); margin: 0 0 var(--space-3) } /* Title / XS */
+.kicker { font: 600 12px/1.24 var(--font-body); text-transform: uppercase; color: var(--green-accent) }       /* card kicker */
 
-/* header (7:2) */
-header.top { min-height: 62px; flex-wrap: wrap; row-gap: 8px; display: flex; align-items: center; justify-content: space-between; gap: 40px;
-  padding: 0 40px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(5px); border-bottom: 1px solid var(--border-faint);
-  position: sticky; top: 0; z-index: 5 }
-.lockup { display: flex; align-items: center; gap: 12px; color: var(--fg-1) }
-.lockup img { width: 36px; height: 20px; display: block }
-.lockup .wordmark { font: 700 15px/normal var(--font-head); letter-spacing: .02em; text-transform: uppercase }
-.nav-links { display: flex; gap: 30px; align-items: center; height: 62px }
-.nav-links a { white-space: nowrap; color: var(--fg-3); font: 500 14px/1.65 var(--font-head); padding: 0; position: relative }
-.nav-links a:hover { color: var(--fg-1) }
-.nav-links a[aria-current=page] { color: var(--fg-1) }
-.nav-links a[aria-current=page]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -20px; height: 1px; background: var(--fg-1) }
-.header-right .muted { white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis }
-.header-right { display: flex; gap: var(--space-3); align-items: center }
+/* header (Header, desktop dark/light) */
+header.top { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  padding: 12px clamp(16px, 6.67vw, 96px); background: var(--bg); border-bottom: 1px solid var(--border-c); position: sticky; top: 0; z-index: 5 }
+.lockup { display: flex; align-items: center; color: var(--fg-1) }
+.lockup { gap: 6px }
+.lockup .lm-mark { height: 42px; width: auto; display: block }                                              /* logomark + wordmark, scaled 1.8x from the file's 120x21 lockup */
+.lockup .lm-word { height: 18px; width: auto; display: block }
+.lockup .lm-on-light { display: none } :root[data-theme='light'] .lockup .lm-on-dark { display: none } :root[data-theme='light'] .lockup .lm-on-light { display: block }
+.lockup .wordmark { position: absolute; left: -9999px }
+.nav-links { display: flex; gap: 28px; align-items: center; margin-left: auto }
+.nav-links a { white-space: nowrap; color: var(--fg-1); font: 700 14px/16px var(--font-display); text-transform: uppercase; padding: 4px; text-decoration: none }
+.nav-links a:hover { color: var(--accent-text) }
+.nav-links a[aria-current=page] { color: var(--accent-text); font-weight: 900 }                                /* selected: Extended Black, accent */
+.header-right { display: flex; gap: 24px; align-items: center }
+.header-right .navlink { background: none; border: 0; box-shadow: none; padding: 4px; font: 700 14px/16px var(--font-display); text-transform: uppercase; color: var(--fg-1) }
+.header-right .navlink:hover { color: var(--accent-text); background: none; box-shadow: none }
+button.icon { width: 32px; height: 32px; padding: 0; display: inline-grid; place-items: center; border-radius: 50%; background: transparent; border: 1px solid var(--border-c); color: var(--fg-1); box-shadow: none }
+.subbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-5) }
+.subbar .breadcrumb { margin-bottom: 0 }
 
-/* breadcrumb (7:23) */
-.breadcrumb { display: flex; gap: 12px; font: 500 11px/1.2 var(--font-head); letter-spacing: 2.2px; text-transform: uppercase; color: var(--fg-3); margin-bottom: var(--space-5) }
-.breadcrumb .current { color: var(--fg-1) }
+/* breadcrumbs: Manrope Regular 14 uppercase; current = ExtraBold */
+.breadcrumb { display: flex; gap: 8px; font: 400 14px/1.28 var(--font-body); text-transform: uppercase; color: var(--fg-1); margin-bottom: var(--space-5) }
+.breadcrumb .current { font-weight: 800 }
 
-main { padding: var(--space-6) 40px var(--space-8); max-width: 1360px; margin: 0 auto }
+main { padding: var(--space-6) clamp(16px, 6.67vw, 96px) var(--space-8); max-width: 1536px; margin: 0 auto }
 
-/* surfaces */
-.card { background: var(--bg); border: 1px solid var(--border-c); border-top: 3px solid var(--violet-accent); padding: 20px 19px 18px; margin-bottom: var(--space-4) }  /* reference flow cell: 3px coloured top */
+/* surfaces — Cards: page colour, 1px border, 24 padding */
+.card { background: var(--surface-1); border: 1px solid var(--border-c); padding: var(--space-5); margin-bottom: var(--space-4) }
+.card.hl { border-color: var(--accent-text) }
 .row { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center }
 
-/* controls */
-button, .btn { white-space: nowrap; font: 700 12px/1.4 var(--font-head); letter-spacing: .8px; text-transform: uppercase; cursor: pointer; padding: 8px 16px; color: var(--fg-2); background: transparent;
-  border: 1px solid var(--border-c); border-radius: var(--r-box) }
-button:hover:not(:disabled), .btn:hover { border-color: var(--fg-4); color: var(--fg-1) }
-button.primary, .btn.primary { background: var(--accent); border-color: var(--accent); color: #f3f3f3 }
-button.primary:hover:not(:disabled), .btn.primary:hover { box-shadow: var(--glow-violet-md); color: #f3f3f3 }
+/* buttons — square, Manrope Medium 14. primary = Immortal, .secondary = Gravity; plain buttons are outlined. */
+button, .btn { white-space: nowrap; font: 500 14px/1.28 var(--font-body); cursor: pointer; padding: 9px 17px; color: var(--fg-1); background: transparent;
+  border: 1px solid var(--border-c); border-radius: 0; text-decoration: none; display: inline-block }
+button:hover:not(:disabled), .btn:hover { border-color: var(--fg-1); text-decoration: none }
+button.primary, .btn.primary { background: var(--immortal); border-color: var(--immortal); color: var(--on-primary); box-shadow: var(--shadow-sm) }
+button.secondary, .btn.secondary { background: var(--gravity); border-color: var(--gravity); color: var(--on-secondary); box-shadow: var(--shadow-sm) }
+button.primary:hover:not(:disabled), .btn.primary:hover { background: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 5px), var(--btn-primary-hover); border-color: var(--btn-primary-hover); color: var(--wild-sand) }
+button.secondary:hover:not(:disabled), .btn.secondary:hover { background: repeating-linear-gradient(135deg, var(--hatch-2) 0 1px, transparent 1px 5px), var(--btn-secondary-hover); border-color: var(--btn-secondary-hover); color: var(--wild-sand) }
 button:disabled { opacity: .45; cursor: not-allowed }
-input, select, textarea { font: 500 15px/1.5 var(--font-body); padding: 8px 12px; color: var(--fg-1); background: var(--bg);
-  border: 1px solid var(--border-c); border-radius: 0; max-width: 100% }
+.btn.sm, button.sm { padding: 9px 13px } .btn.xs, button.xs { padding: 7px 11px; }
+
+/* fields — underline style (Input fields / Dropdown): label above, 1px line, no box */
+input, select, textarea { font: 500 14px/1.28 var(--font-body); padding: 8px 0; color: var(--fg-1); background: transparent; border: 0; border-bottom: 1px solid var(--fg-1); border-radius: 0; max-width: 100% }
+textarea { border: 1px solid var(--fg-1); padding: 8px 10px }
+input[type=checkbox], input[type=radio] { accent-color: var(--immortal); padding: 0; border: 0 }
+input[type=file] { border: 0; padding: 8px 0 }
 input::placeholder, textarea::placeholder { color: var(--fg-4) }
-select { border-radius: var(--r-box); padding-right: 28px; font-family: var(--font-head); font-size: 13px; font-weight: 500 }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .tile:focus-visible {
-  outline: 2px solid var(--accent-text); outline-offset: 2px }
-label { display: block; margin: var(--space-3) 0 4px; font: 500 12px/1.4 var(--font-head); letter-spacing: .4px; color: var(--fg-3) }
-fieldset { border: 1px solid var(--border-c); padding: var(--space-4) } legend { color: var(--fg-3); font-size: 13px; padding: 0 8px }
+select { appearance: none; padding-right: 28px; background: var(--chev) no-repeat right center }
+select option { background: var(--bg); color: var(--fg-1) }
+input[aria-invalid=true], .invalid { border-color: var(--error) }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .tile:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px }
+label { display: block; margin: var(--space-3) 0 4px; font: 500 14px/1.28 var(--font-body); color: var(--fg-1) }
+fieldset { border: 1px solid var(--border-c); padding: var(--space-4) } legend { padding: 0 8px }
 .field { margin-bottom: var(--space-2) }
+.field-error { color: var(--error); font-size: 12px; line-height: 1.24 }
 
 /* tables */
 table { width: 100%; border-collapse: collapse }
-th { text-align: left; padding: 8px 12px; font: 700 11px/1.2 var(--font-head); letter-spacing: 1.92px; text-transform: uppercase; color: var(--fg-4); border-bottom: 1px solid var(--border-c) }
+th { text-align: left; padding: 8px 12px; font: 600 12px/1.24 var(--font-body); text-transform: uppercase; color: var(--fg-3); border-bottom: 1px solid var(--border-c) }
 td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border-faint); vertical-align: top; color: var(--fg-2) }
 tr:hover td { background: var(--hover) }
 
-/* chip (6:5) — status is always text; the dot only reinforces it */
-.badge, .chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; border: 1px solid var(--border-c); border-radius: var(--r-box);
-  font: 700 10px/1.65 var(--font-head); letter-spacing: .8px; text-transform: uppercase; color: var(--fg-2); white-space: nowrap }  /* reference span.mode */
-.chip.tone-done { border-color: rgba(0,255,174,.45); color: var(--green-accent) }
-.chip.tone-active { border-color: rgba(157,78,255,.52); color: var(--violet-accent) }
+/* chip — status is always text; the dot only reinforces it. Uses the card-kicker style. */
+.badge, .chip { display: inline-flex; align-items: center; gap: 8px; padding: 3px 8px; border: 1px solid var(--border-c); border-radius: 0;
+  font: 600 12px/1.24 var(--font-body); text-transform: uppercase; color: var(--fg-2); white-space: nowrap }
 .chip .dot { width: 6px; height: 6px; border-radius: 0; background: var(--fg-4) }
-.chip.tone-active .dot { background: var(--violet-accent); box-shadow: var(--glow-violet-sm) }
+.chip.tone-active .dot { background: var(--immortal) }
 .chip.tone-done .dot { background: var(--green-accent) }
-.chip.tone-alert .dot { background: var(--live); box-shadow: var(--glow-live) }
+.chip.tone-alert .dot { background: var(--live) }
 .chip.tone-alert { color: var(--fg-1) }
+.chip.tone-done { border-color: var(--green-accent); color: var(--green-accent) }
+.chip.tone-active { border-color: var(--immortal); color: var(--accent-text) }
 
-/* stat (6:10) / result cell (7:79) */
+/* stat */
 .statrow { display: flex; gap: var(--space-7); flex-wrap: wrap; margin-bottom: var(--space-6) }
-.stat .value { font: 700 32px/1 var(--font-num); letter-spacing: .04em; color: var(--fg-1) }   /* numerals are Transducer, as in the reference */
-.stat .label { font: 500 12px/1.4 var(--font-head); color: var(--fg-4); margin-top: 6px }
+.stat .value { font: 700 40px/48px var(--font-display); color: var(--fg-1) }                                   /* H3 */
+.stat .label { font: 500 12px/1.24 var(--font-body); color: var(--fg-3); margin-top: 4px }
 .stat.alert .value { color: var(--live) }
 
 /* states */
-.err { border: 1px solid var(--live); color: var(--fg-1); background: var(--err-bg); padding: var(--space-3) var(--space-4); margin: var(--space-3) 0 }
-.empty { color: var(--fg-4); padding: var(--space-5); text-align: center; font-size: 13px }
+.err { border: 1px solid var(--error); color: var(--fg-1); background: var(--err-bg); padding: var(--space-3) var(--space-4); margin: var(--space-3) 0 }
+.empty { color: var(--fg-3); padding: var(--space-5); text-align: center; font-size: 12px }
 
 /* board */
 .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: var(--space-3); overflow-x: auto }
 .col { background: var(--surface-1); border: 1px solid var(--border-c); padding: var(--space-3); min-height: 240px }
-.col.over { border-color: var(--accent); box-shadow: var(--glow-violet-sm) }
+.col.over { border-color: var(--accent-text) }
 .tile { background: var(--bg); border: 1px solid var(--border-c); padding: var(--space-3); margin-bottom: var(--space-2); cursor: grab; color: var(--fg-2) }
 
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px var(--space-5); margin: var(--space-4) 0 0 } dd { margin: 0; color: var(--fg-2) }
 ol, ul { padding-left: 20px; color: var(--fg-2) } li { margin-bottom: 6px }
 .sr { position: absolute; left: -9999px }
 
-@media (max-width: 1100px) { header.top { height: auto; flex-wrap: wrap; padding: var(--space-4) } .nav-links { height: auto; flex-wrap: wrap; gap: var(--space-4) } main { padding: var(--space-5) var(--space-4) } }
+@media (max-width: 1360px) { header.top { height: auto; flex-wrap: wrap; padding: var(--space-3) var(--space-4) } .nav-links { flex: 1 1 100%; order: 3; min-width: 0; flex-wrap: wrap; gap: var(--space-2) 20px; margin-left: 0 } .header-right { margin-left: auto } main { padding: var(--space-5) var(--space-4) } }
