@@ -1,0 +1,118 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "source_file",
+  "sheet_name",
+  "checksum",
+  "status",
+  "row_count",
+  "summary_json",
+  "staged_by",
+  "confirmed_at",
+  "confirmed_by",
+  "batch_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "source_file",
+   "fieldtype": "Data",
+   "label": "Source File",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sheet_name",
+   "fieldtype": "Data",
+   "label": "Sheet Name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "checksum",
+   "fieldtype": "Data",
+   "label": "Checksum",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "SHA-256 of the uploaded file"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Staged\nPreviewed\nConfirmed\nFailed",
+   "reqd": 1,
+   "default": "Staged",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "row_count",
+   "fieldtype": "Int",
+   "label": "Row Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "summary_json",
+   "fieldtype": "Long Text",
+   "label": "Summary Json",
+   "read_only": 1
+  },
+  {
+   "fieldname": "staged_by",
+   "fieldtype": "Link",
+   "label": "Staged By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "confirmed_at",
+   "fieldtype": "Datetime",
+   "label": "Confirmed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "confirmed_by",
+   "fieldtype": "Link",
+   "label": "Confirmed By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "batch_key",
+   "fieldtype": "Data",
+   "label": "Batch Key",
+   "unique": 1,
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TC Admin",
+ "name": "TC Import Batch",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Org Admin"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "autoname": "format:TCIB-{#####}"
+}

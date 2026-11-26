@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ticket",
+  "person",
+  "participant_role",
+  "state",
+  "added_by",
+  "reason",
+  "participant_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "ticket",
+   "fieldtype": "Link",
+   "label": "Ticket",
+   "options": "TC Ticket",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "person",
+   "fieldtype": "Link",
+   "label": "Person",
+   "options": "TC Person",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "participant_role",
+   "fieldtype": "Select",
+   "label": "Participant Role",
+   "options": "Requester\nContributor\nWatcher\nReviewer\nApprover\nClient Reviewer\nExcluded (Conflict)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "label": "State",
+   "options": "Active\nRemoved",
+   "reqd": 1,
+   "default": "Active"
+  },
+  {
+   "fieldname": "added_by",
+   "fieldtype": "Link",
+   "label": "Added By",
+   "options": "TC Person"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason"
+  },
+  {
+   "fieldname": "participant_key",
+   "fieldtype": "Data",
+   "label": "Participant Key",
+   "unique": 1,
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TC Ticketing",
+ "name": "TC Ticket Participant",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 0,
+   "report": 0,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC User"
+  },
+  {
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 0,
+   "report": 0,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "autoname": "format:TCPT-{########}"
+}

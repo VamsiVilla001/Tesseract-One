@@ -1,0 +1,146 @@
+{
+ "settings": {
+  "allowed_extensions": "pdf, png, jpg, jpeg, gif, webp, txt, csv, md, log, json, xlsx, docx, pptx, zip, mp4, mov, psd",
+  "max_attachment_mb": 10,
+  "count_cap": 1000,
+  "default_page_size": 25,
+  "max_page_size": 100,
+  "export_max_rows": 2000,
+  "max_description_chars": 50000,
+  "max_body_chars": 20000,
+  "max_reason_chars": 2000,
+  "max_field_text_chars": 5000,
+  "max_custom_json_kb": 64,
+  "idempotency_retention_days": 7,
+  "outbox_delivered_days": 30,
+  "outbox_dead_days": 180,
+  "retention_batch": 5000,
+  "outbox_max_attempts": 5,
+  "outbox_batch": 100,
+  "sweep_batch": 500,
+  "default_rate_limit": 120,
+  "default_rate_window_seconds": 60,
+  "import_max_rows": 5000,
+  "import_max_mb": 10
+ },
+ "rate_limits": [
+  {
+   "bucket": "list",
+   "max_requests": 300,
+   "window_seconds": 60
+  },
+  {
+   "bucket": "get",
+   "max_requests": 600,
+   "window_seconds": 60
+  },
+  {
+   "bucket": "suggest",
+   "max_requests": 300,
+   "window_seconds": 60
+  },
+  {
+   "bucket": "export",
+   "max_requests": 10,
+   "window_seconds": 60
+  },
+  {
+   "bucket": "create",
+   "max_requests": 60,
+   "window_seconds": 60
+  },
+  {
+   "bucket": "mutate",
+   "max_requests": 120,
+   "window_seconds": 60
+  },
+  {
+   "bucket": "comment",
+   "max_requests": 60,
+   "window_seconds": 60
+  },
+  {
+   "bucket": "upload",
+   "max_requests": 30,
+   "window_seconds": 60
+  },
+  {
+   "bucket": "download",
+   "max_requests": 120,
+   "window_seconds": 60
+  },
+  {
+   "bucket": "portal",
+   "max_requests": 300,
+   "window_seconds": 60
+  },
+  {
+   "bucket": "portal_write",
+   "max_requests": 30,
+   "window_seconds": 60
+  },
+  {
+   "bucket": "import",
+   "max_requests": 20,
+   "window_seconds": 60
+  }
+ ],
+ "import_profile": {
+  "sheets": [
+   "Account Mapping",
+   "Members"
+  ],
+  "name_columns": [
+   "Roster name (suggested match)",
+   "Slack name",
+   "Name"
+  ],
+  "handle_columns": [
+   "Slack handle"
+  ],
+  "base_columns": [
+   "slack name",
+   "name",
+   "slack handle",
+   "roster name (suggested match)",
+   "department",
+   "region",
+   "match status",
+   "observed membership",
+   "primary company (confirm)",
+   "notes",
+   "skwad/ixg channels"
+  ],
+  "match_status": {
+   "suggested match": "Suggested Match",
+   "needs identity review": "Needs Identity Review",
+   "no clear roster match": "No Clear Match"
+  },
+  "truthy": [
+   "yes",
+   "y",
+   "true",
+   "1",
+   "x"
+  ]
+ },
+ "priorities": [
+  {
+   "priority_name": "Low",
+   "rank": 10
+  },
+  {
+   "priority_name": "Medium",
+   "rank": 20,
+   "is_default": 1
+  },
+  {
+   "priority_name": "High",
+   "rank": 30
+  },
+  {
+   "priority_name": "Critical",
+   "rank": 40
+  }
+ ]
+}

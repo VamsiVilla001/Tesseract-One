@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "batch",
+  "row_no",
+  "display_name",
+  "normalised_key",
+  "external_handle",
+  "match_status",
+  "review_status",
+  "matched_person",
+  "raw_json",
+  "result_json",
+  "row_checksum"
+ ],
+ "fields": [
+  {
+   "fieldname": "batch",
+   "fieldtype": "Link",
+   "label": "Batch",
+   "options": "TC Import Batch",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "row_no",
+   "fieldtype": "Int",
+   "label": "Row No",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "display_name",
+   "fieldtype": "Data",
+   "label": "Display Name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "normalised_key",
+   "fieldtype": "Data",
+   "label": "Normalised Key",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "external_handle",
+   "fieldtype": "Data",
+   "label": "External Handle"
+  },
+  {
+   "fieldname": "match_status",
+   "fieldtype": "Select",
+   "label": "Match Status",
+   "options": "Suggested Match\nNeeds Identity Review\nNo Clear Match\nDuplicate Candidate\nMatched Existing",
+   "default": "No Clear Match",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "review_status",
+   "fieldtype": "Select",
+   "label": "Review Status",
+   "options": "Pending\nAccepted\nRejected\nQuarantined",
+   "default": "Pending",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "matched_person",
+   "fieldtype": "Link",
+   "label": "Matched Person",
+   "options": "TC Person"
+  },
+  {
+   "fieldname": "raw_json",
+   "fieldtype": "Long Text",
+   "label": "Raw Json"
+  },
+  {
+   "fieldname": "result_json",
+   "fieldtype": "Long Text",
+   "label": "Result Json"
+  },
+  {
+   "fieldname": "row_checksum",
+   "fieldtype": "Data",
+   "label": "Row Checksum"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TC Admin",
+ "name": "TC Import Row",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Org Admin"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "autoname": "format:TCIR-{#######}"
+}

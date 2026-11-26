@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · Tesseract Central</title>
+  {% for href in css %}<link rel="stylesheet" href="{{ href }}" />{% endfor %}
+  <style>
+    .login { min-height: 100vh; display: grid; place-items: center; padding: 24px; position: relative; overflow: hidden }
+    .login::before { content: ''; position: absolute; inset: -30% -10% auto; height: 70%; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 0%, rgba(120,0,255,.28), transparent 65%) }
+    .login .panel { position: relative; width: 100%; max-width: 400px }
+    .login .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; color: var(--fg-1) }
+    .login .brand svg { width: 44px; height: 25px; display: block }
+    .login .brand b { font: 700 15px/1 var(--font-head); letter-spacing: .02em; text-transform: uppercase }
+    .login .eyebrow { font: 700 12px/1.6 var(--font-head); letter-spacing: 1.92px; text-transform: uppercase; color: var(--fg-3); margin: 0 0 8px }
+    .login .eyebrow::before { content: '// '; color: var(--green-accent); letter-spacing: 0 }
+    .login h1 { font: 700 40px/1.05 var(--font-head); letter-spacing: -.02em; margin: 0 0 28px }
+    .login form { background: var(--bg); border: 1px solid var(--border-c); border-top: 3px solid var(--violet-accent); padding: 24px 24px 22px }
+    .login label:first-of-type { margin-top: 0 }
+    .login input { width: 100% }
+    .login .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px }
+    .login .actions button { min-width: 140px }
+    .login .err { margin: 0 0 16px }
+    .login .foot { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13px }
+    .login .foot a { color: var(--fg-3) } .login .foot a:hover { color: var(--fg-1) }
+    .login .show { background: none; border: 0; padding: 0; color: var(--fg-3); font-size: 11px; letter-spacing: .8px }
+    .login .pw { position: relative } .login .pw .show { position: absolute; right: 10px; top: 50%; transform: translateY(-50%) }
+    .login .pw input { padding-right: 64px }
+  </style>
+  <script>try{var t=localStorage.getItem('tc-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+  <main class="login">
+    <div class="panel">
+      <div class="brand">
+        <svg viewBox="0 0 50 28" fill="#7800FF" aria-hidden="true"><path d="M31.1793 28H49.8889V15.6548L31.1793 28Z"/><path d="M0.111099 0V8.75769L37.2559 8.7108L8.02249 28H23.2705L49.8887 10.4363V0H0.111099Z"/><path d="M0.111152 13.1145V28H0.114653L22.7029 13.0956L0.111152 13.1145Z"/></svg>
+        <b>Tesseract</b>
+      </div>
+      <p class="eyebrow">Central</p>
+      <h1>Sign in</h1>
+      <form id="f" novalidate data-target="{{ target }}">
+        <div id="err" class="err" role="alert" hidden></div>
+        <label for="u">Email or username</label>
+        <input id="u" name="usr" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" required autofocus />
+        <label for="p">Password</label>
+        <div class="pw">
+          <input id="p" name="pwd" type="password" autocomplete="current-password" required />
+          <button type="button" class="show" id="show" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+        <div class="actions">
+          <button class="primary" id="go">Sign in</button>
+        </div>
+      </form>
+      <div class="foot">
+        <a href="/login#forgot">Forgot password</a>
+        <span class="muted">Access is limited to people with an active account.</span>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var target = document.getElementById('f').getAttribute('data-target') || '/tc';
+      var f = document.getElementById('f'), err = document.getElementById('err'), go = document.getElementById('go');
+      var p = document.getElementById('p'), show = document.getElementById('show');
+      show.addEventListener('click', function () {
+        var on = p.type === 'password'; p.type = on ? 'text' : 'password';
+        show.textContent = on ? 'Hide' : 'Show'; show.setAttribute('aria-pressed', on); show.setAttribute('aria-label', on ? 'Hide password' : 'Show password');
+      });
+      function fail(msg) { err.textContent = msg; err.hidden = false; go.disabled = false; go.textContent = 'Sign in'; }
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault(); err.hidden = true;
+        var usr = f.usr.value.trim(), pwd = f.pwd.value;
+        if (!usr || !pwd) return fail('Enter your email or username and your password.');
+        go.disabled = true; go.textContent = 'Signing in…';
+        fetch('/api/method/login', { method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
+          body: new URLSearchParams({ usr: usr, pwd: pwd }).toString() })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, status: r.status, body: b }; }); })
+          .then(function (res) {
+            if (res.ok && !res.body.verification) { window.location.replace(target); return; }
+            if (res.body && res.body.verification) return fail('This account uses two-step verification, which this page does not support yet. Use the standard sign-in page.');
+            if (res.status === 429) return fail('Too many attempts. Wait a minute and try again.');
+            fail(res.status === 401 || res.status === 403 ? 'That email or password is not right. Try again.' : 'Could not sign in. Try again in a moment.');
+          })
+          .catch(function () { fail('Could not reach the server. Check your connection and try again.'); });
+      });
+    })();
+  </script>
+</body>
+</html>

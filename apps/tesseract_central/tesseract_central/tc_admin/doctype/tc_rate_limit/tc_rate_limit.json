@@ -1,0 +1,52 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 17:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "bucket",
+  "max_requests",
+  "window_seconds"
+ ],
+ "fields": [
+  {
+   "fieldname": "bucket",
+   "fieldtype": "Data",
+   "label": "Bucket",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "API bucket name, e.g. list, mutate, upload, portal_write"
+  },
+  {
+   "fieldname": "max_requests",
+   "fieldtype": "Int",
+   "label": "Max Requests",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "window_seconds",
+   "fieldtype": "Int",
+   "label": "Window Seconds",
+   "reqd": 1,
+   "in_list_view": 1,
+   "default": "60"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-11-26 17:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TC Admin",
+ "name": "TC Rate Limit",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "editable_grid": 1
+}

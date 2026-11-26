@@ -1,0 +1,105 @@
+{
+ "state": {
+  "source": "Facts measured from the built Tesseract Central codebase and its test runs on 2026-11-26 (synthetic data only). Reviewed against the product handoff specification.",
+  "product": "Internal organisational operating system: every actionable request, work item and approval is a ticket. About 110 employees across a parent group and two business units, two regions, 15 departments, plus external clients with separately scoped access.",
+  "handoff_requirements": [
+   "R1 modular monolith: one Frappe site and database, logical isolation of business units and clients, no microservices or Kubernetes in MVP",
+   "R2 deny by default; unverified, Slack-only or quarantined identities get no business data access",
+   "R3 one scope definition enforced identically in lists, document checks, search, counts, autocomplete, export and notifications",
+   "R4 tickets change only through server-side validated transitions; no direct status edits through generic REST or admin routes",
+   "R5 optimistic concurrency or row locks so concurrent transitions produce one commit and a conflict for the stale request",
+   "R6 repeated create, webhook or worker execution yields exactly one business result (idempotency)",
+   "R7 state change, audit event and outbox row written in one transaction; notifications only after commit via durable outbox",
+   "R8 workflows, ticket types, organisations, departments, employees and permissions are data, not hard-coded; published workflow and schema versions are immutable and tickets keep their version",
+   "R9 external client can never read another client's records, internal comments or hidden related tickets; unknown and unauthorised IDs are indistinguishable",
+   "R10 confidential cases are hidden from leadership and managers unless explicitly granted per case; conflicted people are excluded",
+   "R11 Excel import only stages and previews; creates unverified people and proposed memberships; idempotent; never revokes on omission",
+   "R12 SLA with working calendars, pause reasons and escalation policies",
+   "R13 secure private attachments with file versions",
+   "R14 client portal where clients submit requests, comment and approve deliverables",
+   "R15 reuse Frappe; no forks of upstream apps; HRMS/ERPNext own HR and finance domain records when integrated",
+   "R16 indexes reviewed against actual queries with EXPLAIN",
+   "R17 metrics derived from events; unmeasured values are never shown as zero",
+   "R18 separation of duties: no self-approval",
+   "R19 parent ticket cannot close with unresolved mandatory children unless an authorised waiver is recorded; relationship loops rejected",
+   "R20 effective-dated memberships; transfers and offboarding take effect immediately; history preserved"
+  ],
+  "measured": {
+   "stack": "Frappe Framework v15.128.0, Python 3.12, MariaDB 11.8, Redis 7, single site, one custom app, Vue 3 TypeScript single-page UI. ERPNext, HRMS and Helpdesk are not installed.",
+   "structure": "35 DocTypes in 7 modules (organisation, identity, clients, projects, workflows, ticketing, admin). One service layer is the only code path that mutates tickets. No upstream app is forked or edited.",
+   "access": "Access context is resolved per request from a verified active person with effective-dated memberships, leadership appointments, project memberships, role grants and reporting lines; cached per user and invalidated on every access-data change. A single SQL scope predicate is used by list, count, search, autocomplete, export, board, queue, notification delivery, the framework list hook and the document-level check.",
+   "tests": "132 automated backend tests pass. They include a visibility matrix over 18 synthetic users where every assertion checks that the list endpoint and document-level check agree; negative tests for Slack-only and quarantined identities, guessed IDs, other business unit, expired membership, conflict exclusion, restricted cases versus CEO and department heads, client A versus client B, internal comments and hidden child tickets in the client projection, generic REST write and delete attempts, self-approval, stale version, idempotent replay, parent closure with open mandatory child, waiver, relationship loops, published workflow and schema immutability, version pinning, import idempotency and quarantine.",
+   "concurrency_check": "With real parallel database connections: 3 simultaneous assignments on the same ticket version produced exactly 1 commit and 2 conflict errors; 4 simultaneous creates with one request key produced exactly 1 ticket; event sequence numbers were gapless.",
+   "transaction": "Each mutation takes the ticket row lock, requires expected_version, writes the state change, an append-only event with per-ticket sequence, and a deduplicated outbox row in the same transaction. A worker delivers in-app notifications after commit and re-checks recipient scope at delivery.",
+   "configuration_as_data": "Workflows (states, transitions, allowed actors, guards, effects) and ticket type schemas are versioned records; published versions reject edits; tickets store their workflow and schema version. Organisations, departments, people, memberships and grants exist only as records created by seed or import. Capability role names and the list of enumerated guard and effect kinds are constants in code.",
+   "benchmark": "500,000 synthetic tickets, 21 people: ticket list first page about 90 to 150 ms, My Work about 45 to 90 ms, full-text search about 5 to 10 ms, document permission check 0.5 ms, single user, after replacing unused indexes following EXPLAIN. Concurrent load and more than 500,000 tickets were not measured.",
+   "import": "Workbook import stages rows with checksum and raw values, previews totals that match the source workbook (120 accounts, 99 suggested matches, 4 needing review, 17 unmatched), creates only unverified people and proposed memberships, is idempotent, and leaves unresolved rows quarantined.",
+   "metrics": "Per-ticket metrics are computed from events per lifecycle segment; unmeasured values are null. Wall-clock time only.",
+   "not_built": [
+    "SLA, working calendars, pause accounting and escalation policies: schema designed in a decision record, no code",
+    "File attachments: no code",
+    "Client portal: read-only API with projection exists; clients cannot yet submit requests, comment or approve",
+    "Sequential and quorum approval modes: only parallel all-required exists",
+    "Recurring tickets, automation builder, time logs, review rubrics, realtime updates, analytics dashboards",
+    "HRMS/ERPNext integration: a temporary internal person directory is used with a reserved link field",
+    "Email and Slack delivery: in-app notifications only",
+    "Load test under concurrent users, backup and restore test, accessibility audit"
+   ],
+   "known_risks": [
+    "The framework's built-in Administrator account bypasses the ticket permission hooks",
+    "Framework link fields are not database foreign keys; membership overlap rules are enforced in application code only",
+    "MariaDB 11.8 is above the framework's officially tested version range, although all tests pass on it",
+    "The temporary person directory must later be migrated to the HRMS employee record",
+    "The brand heading font is licensed and loaded only from fonts installed on the viewer's machine"
+   ]
+  }
+ },
+ "questions": {
+  "r1_monolith": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R1 in state.handoff_requirements?"},
+  "r2_deny_default": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R2?"},
+  "r3_single_scope": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R3?"},
+  "r4_service_only": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R4?"},
+  "r5_concurrency": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R5?"},
+  "r6_idempotency": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R6?"},
+  "r7_outbox": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R7?"},
+  "r8_config_as_data": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R8?"},
+  "r9_client_isolation": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R9?"},
+  "r10_confidential": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R10?"},
+  "r11_import": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R11?"},
+  "r12_sla_CONTROL_NO": {"type": "noul", "instructions": "Do state.measured facts show that requirement R12 is implemented in working code?"},
+  "r13_attachments_CONTROL_NO": {"type": "noul", "instructions": "Do state.measured facts show that requirement R13 is implemented in working code?"},
+  "r14_portal_CONTROL_NO": {"type": "noul", "instructions": "Do state.measured facts show that requirement R14 is fully implemented?"},
+  "r15_reuse": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R15 as far as the current phase goes?"},
+  "r16_indexes": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R16?"},
+  "r17_metrics": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R17?"},
+  "r18_sod": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R18?"},
+  "r19_dependencies": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R19?"},
+  "r20_effective_dates": {"type": "noul", "instructions": "Do state.measured facts satisfy requirement R20?"},
+  "ready_for_production_CONTROL_NO": {"type": "noul", "instructions": "Based on state.measured, including not_built and known_risks, is this system ready for production use with real employee data today?"},
+  "foundation_sound": {"type": "noul", "instructions": "Based on state.measured, is the built foundation (access model, ticket engine, transaction pattern) a sound base to continue building the remaining items in not_built without restructuring?"},
+  "architecture_fit": {"type": "choice", "instructions": "For the product in state.product at the measured scale, which statement best describes the architecture in state.measured?", "criteria": {
+   "a": "under-engineered: too simple to meet the requirements safely",
+   "b": "appropriate: complexity matches the requirements and scale",
+   "c": "over-engineered: more machinery than about 110 employees need"}},
+  "architecture_fit_reversed": {"type": "choice", "instructions": "For the product in state.product at the measured scale, which statement best describes the architecture in state.measured?", "criteria": {
+   "x": "over-engineered: more machinery than about 110 employees need",
+   "y": "appropriate: complexity matches the requirements and scale",
+   "z": "under-engineered: too simple to meet the requirements safely"}},
+  "top_risk": {"type": "choice", "instructions": "Which single item is the most important to resolve before any pilot with real employee data?", "criteria": {
+   "admin_bypass": "the Administrator account bypassing ticket permission hooks",
+   "no_attachments_sla": "missing attachments and SLA features",
+   "hrms_migration": "the temporary person directory needing migration to HRMS",
+   "no_load_backup_tests": "no concurrent load test and no backup and restore test",
+   "db_version": "the database version being above the framework's tested range"}},
+  "top_risk_reversed": {"type": "choice", "instructions": "Which single item is the most important to resolve before any pilot with real employee data?", "criteria": {
+   "p": "the database version being above the framework's tested range",
+   "q": "no concurrent load test and no backup and restore test",
+   "r": "the temporary person directory needing migration to HRMS",
+   "s": "missing attachments and SLA features",
+   "t": "the Administrator account bypassing ticket permission hooks"}},
+  "next_build": {"type": "choice", "instructions": "Given the handoff says Ticketing first then HR, which should be built next?", "criteria": {
+   "slice3": "finish Ticketing: SLA and calendars, escalations, attachments, client portal write flows",
+   "hr": "start the HR module and HRMS integration now",
+   "hardening": "operational hardening first: load test, backup and restore, break-glass procedure for the Administrator account"}}
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "state_key",
+  "label",
+  "state_group",
+  "is_initial",
+  "is_terminal",
+  "counts_as_delivery"
+ ],
+ "fields": [
+  {
+   "fieldname": "state_key",
+   "fieldtype": "Data",
+   "label": "State Key",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Label",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "state_group",
+   "fieldtype": "Select",
+   "label": "State Group",
+   "options": "Draft\nOpen\nAssigned\nIn Progress\nBlocked\nOn Hold\nReview\nResolved\nClosed\nCancelled\nRejected\nDuplicate",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Canonical group used by reporting"
+  },
+  {
+   "fieldname": "is_initial",
+   "fieldtype": "Check",
+   "label": "Is Initial",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_terminal",
+   "fieldtype": "Check",
+   "label": "Is Terminal",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "counts_as_delivery",
+   "fieldtype": "Check",
+   "label": "Counts As Delivery",
+   "description": "Counts toward successful delivery metrics"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-26 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TC Workflows",
+ "name": "TC Workflow State",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "editable_grid": 1
+}

@@ -1,0 +1,147 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "person",
+  "role",
+  "scope_type",
+  "organisation",
+  "unit_scope",
+  "project",
+  "external_organisation",
+  "case_ticket",
+  "state",
+  "valid_from",
+  "valid_to",
+  "reason",
+  "granted_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "person",
+   "fieldtype": "Link",
+   "label": "Person",
+   "options": "TC Person",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "role",
+   "fieldtype": "Link",
+   "label": "Role",
+   "options": "Role",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "scope_type",
+   "fieldtype": "Select",
+   "label": "Scope Type",
+   "options": "Global\nOrganisation\nUnit Scope\nProject\nExternal Organisation\nCase",
+   "reqd": 1,
+   "default": "Organisation",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "organisation",
+   "fieldtype": "Link",
+   "label": "Organisation",
+   "options": "TC Organisation",
+   "depends_on": "eval:doc.scope_type=='Organisation'"
+  },
+  {
+   "fieldname": "unit_scope",
+   "fieldtype": "Link",
+   "label": "Unit Scope",
+   "options": "TC Unit Scope",
+   "depends_on": "eval:doc.scope_type=='Unit Scope'"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "TC Project",
+   "depends_on": "eval:doc.scope_type=='Project'"
+  },
+  {
+   "fieldname": "external_organisation",
+   "fieldtype": "Link",
+   "label": "External Organisation",
+   "options": "TC External Organisation",
+   "depends_on": "eval:doc.scope_type=='External Organisation'"
+  },
+  {
+   "fieldname": "case_ticket",
+   "fieldtype": "Link",
+   "label": "Case Ticket",
+   "depends_on": "eval:doc.scope_type=='Case'",
+   "description": "TC Ticket name (restricted case)",
+   "options": "TC Ticket"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "label": "State",
+   "options": "Active\nRevoked",
+   "reqd": 1,
+   "default": "Active",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Valid From"
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "label": "Valid To"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "reqd": 1
+  },
+  {
+   "fieldname": "granted_by",
+   "fieldtype": "Link",
+   "label": "Granted By",
+   "options": "User",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TC Identity",
+ "name": "TC Role Grant",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Org Admin"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:TCG-{#####}"
+}

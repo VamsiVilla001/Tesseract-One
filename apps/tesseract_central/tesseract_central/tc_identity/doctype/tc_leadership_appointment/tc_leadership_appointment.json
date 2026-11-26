@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "person",
+  "appointment_role",
+  "target_type",
+  "organisation",
+  "unit_scope",
+  "include_descendants",
+  "state",
+  "valid_from",
+  "valid_to"
+ ],
+ "fields": [
+  {
+   "fieldname": "person",
+   "fieldtype": "Link",
+   "label": "Person",
+   "options": "TC Person",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "appointment_role",
+   "fieldtype": "Data",
+   "label": "Appointment Role",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "e.g. Head of Department, Team Lead, Business Unit Lead"
+  },
+  {
+   "fieldname": "target_type",
+   "fieldtype": "Select",
+   "label": "Target Type",
+   "options": "Organisation\nUnit Scope",
+   "reqd": 1,
+   "default": "Unit Scope",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "organisation",
+   "fieldtype": "Link",
+   "label": "Organisation",
+   "options": "TC Organisation",
+   "depends_on": "eval:doc.target_type=='Organisation'",
+   "mandatory_depends_on": "eval:doc.target_type=='Organisation'"
+  },
+  {
+   "fieldname": "unit_scope",
+   "fieldtype": "Link",
+   "label": "Unit Scope",
+   "options": "TC Unit Scope",
+   "depends_on": "eval:doc.target_type=='Unit Scope'",
+   "mandatory_depends_on": "eval:doc.target_type=='Unit Scope'"
+  },
+  {
+   "fieldname": "include_descendants",
+   "fieldtype": "Check",
+   "label": "Include Descendants",
+   "default": "1",
+   "description": "Authority extends to descendant units"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "label": "State",
+   "options": "Proposed\nActive\nEnded",
+   "reqd": 1,
+   "default": "Proposed",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Valid From"
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "label": "Valid To"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TC Identity",
+ "name": "TC Leadership Appointment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Org Admin"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:TCL-{#####}"
+}

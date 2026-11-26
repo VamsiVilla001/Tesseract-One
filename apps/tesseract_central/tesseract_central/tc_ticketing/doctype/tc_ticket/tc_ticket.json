@@ -1,0 +1,427 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "subject",
+  "description",
+  "classification",
+  "ticket_type",
+  "type_version",
+  "workflow",
+  "source_channel",
+  "state_section",
+  "status",
+  "state_group",
+  "lifecycle_segment",
+  "version",
+  "event_seq",
+  "people",
+  "requester",
+  "requesting_org",
+  "responsible_org",
+  "responsible_unit_scope",
+  "region",
+  "external_organisation",
+  "project",
+  "accountable_owner",
+  "planning",
+  "priority",
+  "complexity",
+  "estimated_effort_hours",
+  "original_due_at",
+  "current_due_at",
+  "acceptance_criteria",
+  "sla_policy",
+  "calendar",
+  "visibility_section",
+  "visibility",
+  "client_visible",
+  "data_section",
+  "custom_fields_json",
+  "timeline",
+  "submitted_at",
+  "assigned_at",
+  "accepted_at",
+  "started_at",
+  "first_response_at",
+  "review_submitted_at",
+  "resolved_at",
+  "closed_at",
+  "resolution_section",
+  "resolution_note",
+  "closure_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "label": "Subject",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_global_search": 1,
+   "length": 240
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "classification",
+   "fieldtype": "Section Break",
+   "label": "Classification"
+  },
+  {
+   "fieldname": "ticket_type",
+   "fieldtype": "Link",
+   "label": "Ticket Type",
+   "options": "TC Ticket Type",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "type_version",
+   "fieldtype": "Int",
+   "label": "Type Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "workflow",
+   "fieldtype": "Link",
+   "label": "Workflow",
+   "options": "TC Workflow",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_channel",
+   "fieldtype": "Select",
+   "label": "Source Channel",
+   "options": "Web\nEmail\nSlack\nAPI\nPortal\nSystem",
+   "default": "Web"
+  },
+  {
+   "fieldname": "state_section",
+   "fieldtype": "Section Break",
+   "label": "State"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "label": "Status",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "state_group",
+   "fieldtype": "Select",
+   "label": "State Group",
+   "options": "Draft\nOpen\nAssigned\nIn Progress\nBlocked\nOn Hold\nReview\nResolved\nClosed\nCancelled\nRejected\nDuplicate",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "lifecycle_segment",
+   "fieldtype": "Int",
+   "label": "Lifecycle Segment",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "default": "1",
+   "read_only": 1,
+   "description": "Optimistic concurrency token"
+  },
+  {
+   "fieldname": "event_seq",
+   "fieldtype": "Int",
+   "label": "Event Seq",
+   "default": "0",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "Last event sequence (advanced under the row lock)"
+  },
+  {
+   "fieldname": "people",
+   "fieldtype": "Section Break",
+   "label": "People and scope"
+  },
+  {
+   "fieldname": "requester",
+   "fieldtype": "Link",
+   "label": "Requester",
+   "options": "TC Person",
+   "reqd": 1,
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "requesting_org",
+   "fieldtype": "Link",
+   "label": "Requesting Org",
+   "options": "TC Organisation",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "responsible_org",
+   "fieldtype": "Link",
+   "label": "Responsible Org",
+   "options": "TC Organisation",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "responsible_unit_scope",
+   "fieldtype": "Link",
+   "label": "Responsible Unit Scope",
+   "options": "TC Unit Scope",
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "description": "Queue / department scope"
+  },
+  {
+   "fieldname": "region",
+   "fieldtype": "Link",
+   "label": "Region",
+   "options": "TC Region"
+  },
+  {
+   "fieldname": "external_organisation",
+   "fieldtype": "Link",
+   "label": "External Organisation",
+   "options": "TC External Organisation",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "TC Project",
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "accountable_owner",
+   "fieldtype": "Link",
+   "label": "Accountable Owner",
+   "options": "TC Person",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "planning",
+   "fieldtype": "Section Break",
+   "label": "Planning"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Link",
+   "label": "Priority",
+   "options": "TC Priority",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "complexity",
+   "fieldtype": "Select",
+   "label": "Complexity",
+   "options": "\n1\n2\n3\n4\n5",
+   "description": "Relative complexity 1-5 (unset = unknown, not zero)"
+  },
+  {
+   "fieldname": "estimated_effort_hours",
+   "fieldtype": "Float",
+   "label": "Estimated Effort Hours"
+  },
+  {
+   "fieldname": "original_due_at",
+   "fieldtype": "Datetime",
+   "label": "Original Due At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_due_at",
+   "fieldtype": "Datetime",
+   "label": "Current Due At",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "acceptance_criteria",
+   "fieldtype": "Small Text",
+   "label": "Acceptance Criteria"
+  },
+  {
+   "fieldname": "sla_policy",
+   "fieldtype": "Link",
+   "label": "Sla Policy",
+   "options": "TC SLA Policy",
+   "read_only": 1,
+   "description": "Pinned at submission"
+  },
+  {
+   "fieldname": "calendar",
+   "fieldtype": "Link",
+   "label": "Calendar",
+   "options": "TC Working Calendar",
+   "read_only": 1,
+   "description": "Pinned calendar version (snapshot)"
+  },
+  {
+   "fieldname": "visibility_section",
+   "fieldtype": "Section Break",
+   "label": "Visibility"
+  },
+  {
+   "fieldname": "visibility",
+   "fieldtype": "Select",
+   "label": "Visibility",
+   "options": "Participants\nProject\nUnit\nOrganisation\nRestricted",
+   "default": "Unit",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "client_visible",
+   "fieldtype": "Check",
+   "label": "Client Visible",
+   "description": "Explicit publication to the client portal"
+  },
+  {
+   "fieldname": "data_section",
+   "fieldtype": "Section Break",
+   "label": "Type specific data"
+  },
+  {
+   "fieldname": "custom_fields_json",
+   "fieldtype": "Long Text",
+   "label": "Custom Fields Json",
+   "description": "Validated against the ticket type schema version"
+  },
+  {
+   "fieldname": "timeline",
+   "fieldtype": "Section Break",
+   "label": "Timestamps (UTC)"
+  },
+  {
+   "fieldname": "submitted_at",
+   "fieldtype": "Datetime",
+   "label": "Submitted At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assigned_at",
+   "fieldtype": "Datetime",
+   "label": "Assigned At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "accepted_at",
+   "fieldtype": "Datetime",
+   "label": "Accepted At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Started At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_response_at",
+   "fieldtype": "Datetime",
+   "label": "First Response At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_submitted_at",
+   "fieldtype": "Datetime",
+   "label": "Review Submitted At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolved_at",
+   "fieldtype": "Datetime",
+   "label": "Resolved At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closed_at",
+   "fieldtype": "Datetime",
+   "label": "Closed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolution_section",
+   "fieldtype": "Section Break",
+   "label": "Resolution"
+  },
+  {
+   "fieldname": "resolution_note",
+   "fieldtype": "Small Text",
+   "label": "Resolution Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closure_reason",
+   "fieldtype": "Select",
+   "label": "Closure Reason",
+   "options": "\nCompleted\nCancelled\nRejected\nDuplicate",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 17:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TC Ticketing",
+ "name": "TC Ticket",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC User"
+  },
+  {
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "autoname": "format:TC-{#######}",
+ "title_field": "subject",
+ "description": "Authoritative work/approval/request lifecycle. Mutations go through the service layer only."
+}

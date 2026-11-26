@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tesseract Central</title>
+  {% for href in css %}<link rel="stylesheet" href="{{ href }}" />{% endfor %}
+</head>
+<body>
+  <div id="app"></div>
+  {% if js %}
+  <script>window.csrf_token = "{{ csrf_token }}";</script>
+  <script type="module" src="{{ js }}"></script>
+  {% else %}
+  <p>The frontend has not been built. Run <code>infrastructure/dev/tc.ps1 build-frontend</code>.</p>
+  {% endif %}
+</body>
+</html>

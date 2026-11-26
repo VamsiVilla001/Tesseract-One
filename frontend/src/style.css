@@ -1,0 +1,139 @@
+/* Tesseract Design System (Figma: Tesseract-Design-System).
+   Tokens: Foundations / Color (3:17), Typography (4:2), Spacing & Effects (4:39).
+   Components adapted: Header (7:2), Breadcrumb (7:23), Chip (6:5), Stat (6:10), Result cell (7:79).
+   Manrope is bundled (@fontsource). Transducer is a licensed brand font: it is referenced from the
+   viewer's installed fonts via local() and is NOT redistributed; Manrope is the fallback. */
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
+
+@font-face { font-family: 'Transducer Extended'; font-weight: 400; src: local('Transducer Extended Regular'), local('Transducer-ExtendedRegular'); }
+@font-face { font-family: 'Transducer Extended'; font-weight: 500; src: local('Transducer Extended Medium'), local('Transducer-ExtendedMedium'); }
+@font-face { font-family: 'Transducer Extended'; font-weight: 700; src: local('Transducer Extended Bold'), local('Transducer-ExtendedBold'); }
+@font-face { font-family: 'Transducer Extended'; font-weight: 900; src: local('Transducer Extended Black'), local('Transducer-ExtendedBlack'); }
+
+:root {
+  /* color — semantic tokens (dark mode) */
+  /* values read from the BGIS 2026 reference screen (Figma 3:11) */
+  --bg: #0c0b10; --surface-1: #121118; --warm: #0c0b10;
+  --fg-1: #efedf4; --fg-2: #d6d3de; --fg-3: #a6a3b1; --fg-4: #6f6c78; --dim: #3a3844;
+  --accent: #7800ff; --accent-text: #9d4eff; --violet-accent: #9d4eff; --green-accent: #00ffae; --live: #ff3b30;
+  --border-c: rgba(239,237,244,0.22); --border-faint: rgba(239,237,244,0.11);
+  --font-num: 'Transducer Extended', 'Transducer', 'Manrope', system-ui, sans-serif;
+  /* spacing scale */
+  --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --r-pill: 999px;
+  /* effects */
+  --glow-violet-sm: 0 0 6px #7800ff99; --glow-violet-md: 0 0 10px #7800ffb2; --glow-live: 0 0 10px #ff3b30b2;
+  /* type */
+  --font-body: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Transducer Extended', 'Transducer', 'Manrope', system-ui, sans-serif;
+  --font-head: 'Manrope', system-ui, 'Segoe UI', sans-serif;  /* reference: headings, nav, buttons are Manrope; Transducer is for numerals/wordmark */
+  --r-box: 0;
+  color-scheme: dark;
+  --hover: #ffffff05; --err-bg: #ff3b3014;
+}
+
+/* Light theme. The Figma file defines DARK semantic tokens only; these light values are derived from the
+   same palette (inverted neutrals, accent kept, text accents darkened to keep >= 4.5:1) and need design sign-off. */
+:root[data-theme='light'] {
+  --bg: #f3f3f3; --surface-1: #ffffff; --warm: #f3f3f3;
+  --fg-1: #0c0c0c; --fg-2: #2a2a26; --fg-3: #5c5c57; --fg-4: #85857f; --dim: #c9c7c0;
+  --accent: #7800ff; --accent-text: #5a00c2; --violet-accent: #7800ff; --green-accent: #00875c; --live: #d92d20;
+  --border-c: #d9d7d0; --border-faint: #e9e7e1;
+  --glow-violet-sm: 0 0 6px #7800ff55; --glow-violet-md: 0 0 10px #7800ff66; --glow-live: 0 0 10px #d92d2066;
+  --hover: #0000000a; --err-bg: #d92d2012;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg-1); font: 500 15px/1.5 var(--font-body) }
+.muted, legend { font-family: var(--font-head) } /* Body/Small */
+a { color: var(--accent-text); text-decoration: none } a:hover { color: var(--fg-1) }
+
+/* headings */
+h2 { font: 700 31px/1.08 var(--font-head); letter-spacing: -.012em; margin: 0 0 var(--space-5) }          /* chapter head: Manrope Bold 31 / -0.372 */
+h3 { font: 700 12px/1.6 var(--font-head); letter-spacing: 1.92px; text-transform: uppercase; color: var(--fg-3); margin: 0 0 var(--space-3) }
+h3::before { content: '// '; color: var(--green-accent); letter-spacing: 0 }                              /* eyebrow: green "// " */
+.muted { color: var(--fg-3); font-size: 13px; line-height: 1.4 }                                         /* Meta/Base */
+
+/* header (7:2) */
+header.top { min-height: 62px; flex-wrap: wrap; row-gap: 8px; display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  padding: 0 40px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(5px); border-bottom: 1px solid var(--border-faint);
+  position: sticky; top: 0; z-index: 5 }
+.lockup { display: flex; align-items: center; gap: 12px; color: var(--fg-1) }
+.lockup img { width: 36px; height: 20px; display: block }
+.lockup .wordmark { font: 700 15px/normal var(--font-head); letter-spacing: .02em; text-transform: uppercase }
+.nav-links { display: flex; gap: 30px; align-items: center; height: 62px }
+.nav-links a { white-space: nowrap; color: var(--fg-3); font: 500 14px/1.65 var(--font-head); padding: 0; position: relative }
+.nav-links a:hover { color: var(--fg-1) }
+.nav-links a[aria-current=page] { color: var(--fg-1) }
+.nav-links a[aria-current=page]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -20px; height: 1px; background: var(--fg-1) }
+.header-right .muted { white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis }
+.header-right { display: flex; gap: var(--space-3); align-items: center }
+
+/* breadcrumb (7:23) */
+.breadcrumb { display: flex; gap: 12px; font: 500 11px/1.2 var(--font-head); letter-spacing: 2.2px; text-transform: uppercase; color: var(--fg-3); margin-bottom: var(--space-5) }
+.breadcrumb .current { color: var(--fg-1) }
+
+main { padding: var(--space-6) 40px var(--space-8); max-width: 1360px; margin: 0 auto }
+
+/* surfaces */
+.card { background: var(--bg); border: 1px solid var(--border-c); border-top: 3px solid var(--violet-accent); padding: 20px 19px 18px; margin-bottom: var(--space-4) }  /* reference flow cell: 3px coloured top */
+.row { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center }
+
+/* controls */
+button, .btn { white-space: nowrap; font: 700 12px/1.4 var(--font-head); letter-spacing: .8px; text-transform: uppercase; cursor: pointer; padding: 8px 16px; color: var(--fg-2); background: transparent;
+  border: 1px solid var(--border-c); border-radius: var(--r-box) }
+button:hover:not(:disabled), .btn:hover { border-color: var(--fg-4); color: var(--fg-1) }
+button.primary, .btn.primary { background: var(--accent); border-color: var(--accent); color: #f3f3f3 }
+button.primary:hover:not(:disabled), .btn.primary:hover { box-shadow: var(--glow-violet-md); color: #f3f3f3 }
+button:disabled { opacity: .45; cursor: not-allowed }
+input, select, textarea { font: 500 15px/1.5 var(--font-body); padding: 8px 12px; color: var(--fg-1); background: var(--bg);
+  border: 1px solid var(--border-c); border-radius: 0; max-width: 100% }
+input::placeholder, textarea::placeholder { color: var(--fg-4) }
+select { border-radius: var(--r-box); padding-right: 28px; font-family: var(--font-head); font-size: 13px; font-weight: 500 }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .tile:focus-visible {
+  outline: 2px solid var(--accent-text); outline-offset: 2px }
+label { display: block; margin: var(--space-3) 0 4px; font: 500 12px/1.4 var(--font-head); letter-spacing: .4px; color: var(--fg-3) }
+fieldset { border: 1px solid var(--border-c); padding: var(--space-4) } legend { color: var(--fg-3); font-size: 13px; padding: 0 8px }
+.field { margin-bottom: var(--space-2) }
+
+/* tables */
+table { width: 100%; border-collapse: collapse }
+th { text-align: left; padding: 8px 12px; font: 700 11px/1.2 var(--font-head); letter-spacing: 1.92px; text-transform: uppercase; color: var(--fg-4); border-bottom: 1px solid var(--border-c) }
+td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border-faint); vertical-align: top; color: var(--fg-2) }
+tr:hover td { background: var(--hover) }
+
+/* chip (6:5) — status is always text; the dot only reinforces it */
+.badge, .chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; border: 1px solid var(--border-c); border-radius: var(--r-box);
+  font: 700 10px/1.65 var(--font-head); letter-spacing: .8px; text-transform: uppercase; color: var(--fg-2); white-space: nowrap }  /* reference span.mode */
+.chip.tone-done { border-color: rgba(0,255,174,.45); color: var(--green-accent) }
+.chip.tone-active { border-color: rgba(157,78,255,.52); color: var(--violet-accent) }
+.chip .dot { width: 6px; height: 6px; border-radius: 0; background: var(--fg-4) }
+.chip.tone-active .dot { background: var(--violet-accent); box-shadow: var(--glow-violet-sm) }
+.chip.tone-done .dot { background: var(--green-accent) }
+.chip.tone-alert .dot { background: var(--live); box-shadow: var(--glow-live) }
+.chip.tone-alert { color: var(--fg-1) }
+
+/* stat (6:10) / result cell (7:79) */
+.statrow { display: flex; gap: var(--space-7); flex-wrap: wrap; margin-bottom: var(--space-6) }
+.stat .value { font: 700 32px/1 var(--font-num); letter-spacing: .04em; color: var(--fg-1) }   /* numerals are Transducer, as in the reference */
+.stat .label { font: 500 12px/1.4 var(--font-head); color: var(--fg-4); margin-top: 6px }
+.stat.alert .value { color: var(--live) }
+
+/* states */
+.err { border: 1px solid var(--live); color: var(--fg-1); background: var(--err-bg); padding: var(--space-3) var(--space-4); margin: var(--space-3) 0 }
+.empty { color: var(--fg-4); padding: var(--space-5); text-align: center; font-size: 13px }
+
+/* board */
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: var(--space-3); overflow-x: auto }
+.col { background: var(--surface-1); border: 1px solid var(--border-c); padding: var(--space-3); min-height: 240px }
+.col.over { border-color: var(--accent); box-shadow: var(--glow-violet-sm) }
+.tile { background: var(--bg); border: 1px solid var(--border-c); padding: var(--space-3); margin-bottom: var(--space-2); cursor: grab; color: var(--fg-2) }
+
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px var(--space-5); margin: var(--space-4) 0 0 } dd { margin: 0; color: var(--fg-2) }
+ol, ul { padding-left: 20px; color: var(--fg-2) } li { margin-bottom: 6px }
+.sr { position: absolute; left: -9999px }
+
+@media (max-width: 1100px) { header.top { height: auto; flex-wrap: wrap; padding: var(--space-4) } .nav-links { height: auto; flex-wrap: wrap; gap: var(--space-4) } main { padding: var(--space-5) var(--space-4) } }

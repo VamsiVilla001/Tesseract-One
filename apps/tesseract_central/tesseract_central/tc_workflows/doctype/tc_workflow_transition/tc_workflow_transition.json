@@ -1,0 +1,129 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "action_key",
+  "label",
+  "from_state",
+  "to_state",
+  "allowed_actors",
+  "requires_reason",
+  "requires_evidence",
+  "requires_owner",
+  "separation_of_duties",
+  "requires_children_done",
+  "starts_new_segment",
+  "stamp_field",
+  "effect",
+  "requires_blockers_clear"
+ ],
+ "fields": [
+  {
+   "fieldname": "action_key",
+   "fieldtype": "Data",
+   "label": "Action Key",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Label",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "from_state",
+   "fieldtype": "Data",
+   "label": "From State",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_state",
+   "fieldtype": "Data",
+   "label": "To State",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "allowed_actors",
+   "fieldtype": "Data",
+   "label": "Allowed Actors",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Comma separated: Requester, Accountable Owner, Assignee, Reviewer, Approver, Ticket Manager (any manage authority over the ticket)"
+  },
+  {
+   "fieldname": "requires_reason",
+   "fieldtype": "Check",
+   "label": "Requires Reason"
+  },
+  {
+   "fieldname": "requires_evidence",
+   "fieldtype": "Check",
+   "label": "Requires Evidence"
+  },
+  {
+   "fieldname": "requires_owner",
+   "fieldtype": "Check",
+   "label": "Requires Owner",
+   "default": "0"
+  },
+  {
+   "fieldname": "separation_of_duties",
+   "fieldtype": "Check",
+   "label": "Separation Of Duties",
+   "description": "Actor must not be the owner/assignee of the work"
+  },
+  {
+   "fieldname": "requires_children_done",
+   "fieldtype": "Check",
+   "label": "Requires Children Done",
+   "description": "All mandatory child tickets must be resolved/waived"
+  },
+  {
+   "fieldname": "starts_new_segment",
+   "fieldtype": "Check",
+   "label": "Starts New Segment",
+   "description": "Opens a new lifecycle segment (reopen)"
+  },
+  {
+   "fieldname": "stamp_field",
+   "fieldtype": "Select",
+   "label": "Stamp Field",
+   "options": "\nsubmitted_at\nassigned_at\naccepted_at\nstarted_at\nreview_submitted_at\nresolved_at\nclosed_at",
+   "description": "Ticket timestamp to set"
+  },
+  {
+   "fieldname": "effect",
+   "fieldtype": "Select",
+   "label": "Effect",
+   "options": "\nAssign Owner\nAccept Assignment\nDecline Assignment\nRequest Review\nRecord Approval\nRecord Rework",
+   "description": "Data-driven side effect"
+  },
+  {
+   "fieldname": "requires_blockers_clear",
+   "fieldtype": "Check",
+   "label": "Requires Blockers Clear",
+   "description": "All blocking dependencies must be resolved or waived"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-26 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TC Workflows",
+ "name": "TC Workflow Transition",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "editable_grid": 1
+}

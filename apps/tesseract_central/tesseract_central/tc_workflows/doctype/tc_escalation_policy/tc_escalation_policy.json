@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "policy_code",
+  "version",
+  "title",
+  "status",
+  "trigger",
+  "threshold_minutes",
+  "recipient_kind",
+  "person",
+  "organisation",
+  "unit_scope",
+  "policy_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "policy_code",
+   "fieldtype": "Data",
+   "label": "Policy Code",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPublished\nRetired",
+   "reqd": 1,
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "trigger",
+   "fieldtype": "Select",
+   "label": "Trigger",
+   "options": "Unacknowledged Assignment\nOverdue\nSLA Breach\nReview Overdue",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "threshold_minutes",
+   "fieldtype": "Int",
+   "label": "Threshold Minutes",
+   "default": "0",
+   "description": "Minutes past the trigger point before escalating"
+  },
+  {
+   "fieldname": "recipient_kind",
+   "fieldtype": "Select",
+   "label": "Recipient Kind",
+   "options": "Accountable Owner\nOwner's Manager\nUnit Head\nProject Manager\nSpecific Person",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "person",
+   "fieldtype": "Link",
+   "label": "Person",
+   "options": "TC Person"
+  },
+  {
+   "fieldname": "organisation",
+   "fieldtype": "Link",
+   "label": "Organisation",
+   "options": "TC Organisation",
+   "description": "Scope (optional)"
+  },
+  {
+   "fieldname": "unit_scope",
+   "fieldtype": "Link",
+   "label": "Unit Scope",
+   "options": "TC Unit Scope",
+   "description": "Scope (optional)"
+  },
+  {
+   "fieldname": "policy_key",
+   "fieldtype": "Data",
+   "label": "Policy Key",
+   "unique": 1,
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TC Workflows",
+ "name": "TC Escalation Policy",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Ticket Configurator"
+  },
+  {
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 0,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC User"
+  },
+  {
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 0,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Org Admin"
+  },
+  {
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 0,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:{policy_code}-v{version}"
+}

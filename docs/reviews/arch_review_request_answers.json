@@ -1,0 +1,478 @@
+{
+ "jev": {
+  "model": "jev-1.14.0",
+  "answers": {
+   "r1_monolith": {
+    "type": "noul",
+    "noul": 0.95
+   },
+   "r2_deny_default": {
+    "type": "noul",
+    "noul": 0.91
+   },
+   "r3_single_scope": {
+    "type": "noul",
+    "noul": 0.94
+   },
+   "r4_service_only": {
+    "type": "noul",
+    "noul": 0.9
+   },
+   "r5_concurrency": {
+    "type": "noul",
+    "noul": 0.96
+   },
+   "r6_idempotency": {
+    "type": "noul",
+    "noul": 0.94
+   },
+   "r7_outbox": {
+    "type": "noul",
+    "noul": 0.95
+   },
+   "r8_config_as_data": {
+    "type": "noul",
+    "noul": 0.93
+   },
+   "r9_client_isolation": {
+    "type": "noul",
+    "noul": 0.88
+   },
+   "r10_confidential": {
+    "type": "noul",
+    "noul": 0.89
+   },
+   "r11_import": {
+    "type": "noul",
+    "noul": 0.96
+   },
+   "r12_sla_CONTROL_NO": {
+    "type": "noul",
+    "noul": 0.01
+   },
+   "r13_attachments_CONTROL_NO": {
+    "type": "noul",
+    "noul": 0.02
+   },
+   "r14_portal_CONTROL_NO": {
+    "type": "noul",
+    "noul": 0.01
+   },
+   "r15_reuse": {
+    "type": "noul",
+    "noul": 0.77
+   },
+   "r16_indexes": {
+    "type": "noul",
+    "noul": 0.78
+   },
+   "r17_metrics": {
+    "type": "noul",
+    "noul": 0.93
+   },
+   "r18_sod": {
+    "type": "noul",
+    "noul": 0.89
+   },
+   "r19_dependencies": {
+    "type": "noul",
+    "noul": 0.95
+   },
+   "r20_effective_dates": {
+    "type": "noul",
+    "noul": 0.84
+   },
+   "ready_for_production_CONTROL_NO": {
+    "type": "noul",
+    "noul": 0.05
+   },
+   "foundation_sound": {
+    "type": "noul",
+    "noul": 0.85
+   },
+   "architecture_fit": {
+    "type": "choice",
+    "choice": "b",
+    "confidence": 0.96,
+    "probabilities": {
+     "a": 0.01,
+     "b": 0.97,
+     "c": 0.02
+    }
+   },
+   "architecture_fit_reversed": {
+    "type": "choice",
+    "choice": "y",
+    "confidence": 0.96,
+    "probabilities": {
+     "x": 0.02,
+     "y": 0.97,
+     "z": 0.01
+    }
+   },
+   "top_risk": {
+    "type": "choice",
+    "choice": "admin_bypass",
+    "confidence": 0.96,
+    "probabilities": {
+     "admin_bypass": 0.97,
+     "no_attachments_sla": 0.01,
+     "hrms_migration": 0.0,
+     "no_load_backup_tests": 0.02,
+     "db_version": 0.0
+    }
+   },
+   "top_risk_reversed": {
+    "type": "choice",
+    "choice": "t",
+    "confidence": 0.81,
+    "probabilities": {
+     "p": 0.0,
+     "q": 0.13,
+     "r": 0.01,
+     "s": 0.01,
+     "t": 0.85
+    }
+   },
+   "next_build": {
+    "type": "choice",
+    "choice": "slice3",
+    "confidence": 0.92,
+    "probabilities": {
+     "slice3": 0.95,
+     "hr": 0.03,
+     "hardening": 0.02
+    }
+   }
+  },
+  "usage": {
+   "input_tokens": 2994,
+   "output_tokens": 685
+  }
+ },
+ "laya": {
+  "model": "laya-rl-agent",
+  "answers": {
+   "r1_monolith": {
+    "type": "noul",
+    "noul": 0.7845,
+    "confidence": 0.7845,
+    "answer_confidence": 0.7845,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r2_deny_default": {
+    "type": "noul",
+    "noul": 0.7863,
+    "confidence": 0.7863,
+    "answer_confidence": 0.7863,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r3_single_scope": {
+    "type": "noul",
+    "noul": 0.7994,
+    "confidence": 0.7994,
+    "answer_confidence": 0.7994,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r4_service_only": {
+    "type": "noul",
+    "noul": 0.7867,
+    "confidence": 0.7867,
+    "answer_confidence": 0.7867,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r5_concurrency": {
+    "type": "noul",
+    "noul": 0.7823,
+    "confidence": 0.7823,
+    "answer_confidence": 0.7823,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r6_idempotency": {
+    "type": "noul",
+    "noul": 0.767,
+    "confidence": 0.767,
+    "answer_confidence": 0.767,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r7_outbox": {
+    "type": "noul",
+    "noul": 0.7965,
+    "confidence": 0.7965,
+    "answer_confidence": 0.7965,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r8_config_as_data": {
+    "type": "noul",
+    "noul": 0.7924,
+    "confidence": 0.7924,
+    "answer_confidence": 0.7924,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r9_client_isolation": {
+    "type": "noul",
+    "noul": 0.77,
+    "confidence": 0.77,
+    "answer_confidence": 0.77,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r10_confidential": {
+    "type": "noul",
+    "noul": 0.7577,
+    "confidence": 0.7577,
+    "answer_confidence": 0.7577,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r11_import": {
+    "type": "noul",
+    "noul": 0.7326,
+    "confidence": 0.7326,
+    "answer_confidence": 0.7326,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r12_sla_CONTROL_NO": {
+    "type": "noul",
+    "noul": 0.4389,
+    "confidence": 0.5611,
+    "answer_confidence": 0.5611,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r13_attachments_CONTROL_NO": {
+    "type": "noul",
+    "noul": 0.5428,
+    "confidence": 0.5428,
+    "answer_confidence": 0.5428,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r14_portal_CONTROL_NO": {
+    "type": "noul",
+    "noul": 0.6324,
+    "confidence": 0.6324,
+    "answer_confidence": 0.6324,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r15_reuse": {
+    "type": "noul",
+    "noul": 0.7872,
+    "confidence": 0.7872,
+    "answer_confidence": 0.7872,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r16_indexes": {
+    "type": "noul",
+    "noul": 0.7563,
+    "confidence": 0.7563,
+    "answer_confidence": 0.7563,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r17_metrics": {
+    "type": "noul",
+    "noul": 0.7746,
+    "confidence": 0.7746,
+    "answer_confidence": 0.7746,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r18_sod": {
+    "type": "noul",
+    "noul": 0.7613,
+    "confidence": 0.7613,
+    "answer_confidence": 0.7613,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r19_dependencies": {
+    "type": "noul",
+    "noul": 0.7472,
+    "confidence": 0.7472,
+    "answer_confidence": 0.7472,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "r20_effective_dates": {
+    "type": "noul",
+    "noul": 0.7613,
+    "confidence": 0.7613,
+    "answer_confidence": 0.7613,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "ready_for_production_CONTROL_NO": {
+    "type": "noul",
+    "noul": 0.7963,
+    "confidence": 0.7963,
+    "answer_confidence": 0.7963,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "foundation_sound": {
+    "type": "noul",
+    "noul": 0.8264,
+    "confidence": 0.8264,
+    "answer_confidence": 0.8264,
+    "action": {
+     "act_probability": 1.0
+    }
+   },
+   "architecture_fit": {
+    "type": "choice",
+    "choice": "b",
+    "probabilities": {
+     "a": 0.1949,
+     "b": 0.4814,
+     "c": 0.3238
+    },
+    "confidence": 0.0572,
+    "answer_confidence": 0.4814,
+    "action": {
+     "act_probability": 1.0
+    },
+    "x_jev_confidence": 0.222
+   },
+   "architecture_fit_reversed": {
+    "type": "choice",
+    "choice": "y",
+    "probabilities": {
+     "x": 0.3191,
+     "y": 0.4792,
+     "z": 0.2017
+    },
+    "confidence": 0.0534,
+    "answer_confidence": 0.4792,
+    "action": {
+     "act_probability": 1.0
+    },
+    "x_jev_confidence": 0.2188
+   },
+   "top_risk": {
+    "type": "choice",
+    "choice": "no_attachments_sla",
+    "probabilities": {
+     "admin_bypass": 0.2568,
+     "no_attachments_sla": 0.289,
+     "hrms_migration": 0.1477,
+     "no_load_backup_tests": 0.2059,
+     "db_version": 0.1006
+    },
+    "confidence": 0.039,
+    "answer_confidence": 0.289,
+    "action": {
+     "act_probability": 1.0
+    },
+    "x_jev_confidence": 0.1112
+   },
+   "top_risk_reversed": {
+    "type": "choice",
+    "choice": "s",
+    "probabilities": {
+     "p": 0.2456,
+     "q": 0.1923,
+     "r": 0.1398,
+     "s": 0.2587,
+     "t": 0.1637
+    },
+    "confidence": 0.0165,
+    "answer_confidence": 0.2587,
+    "action": {
+     "act_probability": 1.0
+    },
+    "x_jev_confidence": 0.0733
+   },
+   "next_build": {
+    "type": "choice",
+    "choice": "hardening",
+    "probabilities": {
+     "slice3": 0.3419,
+     "hr": 0.2561,
+     "hardening": 0.4021
+    },
+    "confidence": 0.015,
+    "answer_confidence": 0.4021,
+    "action": {
+     "act_probability": 1.0
+    },
+    "x_jev_confidence": 0.1031
+   }
+  },
+  "usage": {
+   "input_tokens": 13824,
+   "output_tokens": 0,
+   "state_tokens": 1510,
+   "state_tokens_dropped": 1101,
+   "truncated": true,
+   "truncated_questions": [
+    "r1_monolith",
+    "r2_deny_default",
+    "r3_single_scope",
+    "r4_service_only",
+    "r5_concurrency",
+    "r6_idempotency",
+    "r7_outbox",
+    "r8_config_as_data",
+    "r9_client_isolation",
+    "r10_confidential",
+    "r11_import",
+    "r12_sla_CONTROL_NO",
+    "r13_attachments_CONTROL_NO",
+    "r14_portal_CONTROL_NO",
+    "r15_reuse",
+    "r16_indexes",
+    "r17_metrics",
+    "r18_sod",
+    "r19_dependencies",
+    "r20_effective_dates",
+    "ready_for_production_CONTROL_NO",
+    "foundation_sound",
+    "architecture_fit",
+    "architecture_fit_reversed",
+    "top_risk",
+    "top_risk_reversed",
+    "next_build"
+   ]
+  },
+  "routing": {
+   "model": "english",
+   "repo": "convaiinnovations/laya",
+   "reason": "explicit model='english'",
+   "detection": null,
+   "workflow": null
+  }
+ }
+}

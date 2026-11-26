@@ -1,0 +1,136 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "full_name",
+  "status",
+  "identity_state",
+  "user",
+  "work_email",
+  "region",
+  "slack_handle",
+  "hrms_employee",
+  "source_system",
+  "external_id",
+  "source_key",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Full Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending Verification\nActive\nInactive\nQuarantined",
+   "default": "Pending Verification",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Only Active + verified persons receive any business-data access."
+  },
+  {
+   "fieldname": "identity_state",
+   "fieldtype": "Select",
+   "label": "Identity State",
+   "options": "Unverified\nVerified",
+   "default": "Unverified",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "unique": 1,
+   "description": "Verified Frappe account; one account per identity"
+  },
+  {
+   "fieldname": "work_email",
+   "fieldtype": "Data",
+   "label": "Work Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "region",
+   "fieldtype": "Link",
+   "label": "Region",
+   "options": "TC Region"
+  },
+  {
+   "fieldname": "slack_handle",
+   "fieldtype": "Data",
+   "label": "Slack Handle",
+   "description": "Evidence only; never grants access"
+  },
+  {
+   "fieldname": "hrms_employee",
+   "fieldtype": "Data",
+   "label": "Hrms Employee",
+   "description": "Reserved for the Phase 2 HRMS Employee link (disabled)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_system",
+   "fieldtype": "Data",
+   "label": "Source System"
+  },
+  {
+   "fieldname": "external_id",
+   "fieldtype": "Data",
+   "label": "External Id",
+   "description": "Verified stable external employee ID (when available)"
+  },
+  {
+   "fieldname": "source_key",
+   "fieldtype": "Data",
+   "label": "Source Key",
+   "unique": 1,
+   "read_only": 1,
+   "description": "source_system|external_id uniqueness key"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TC Identity",
+ "name": "TC Person",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Org Admin"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:TCP-{#####}",
+ "title_field": "full_name"
+}

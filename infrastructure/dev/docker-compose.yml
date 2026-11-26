@@ -1,0 +1,49 @@
+# Tesseract Central - local development stack (synthetic data only).
+# Pinned per docs/adr/ADR-001. Run via infrastructure/dev/tc.ps1 (see README).
+name: tesseract-central-dev
+services:
+  mariadb:
+    image: docker.io/mariadb:11.8
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --innodb-snapshot-isolation=OFF
+      # size to hold the working set (ADR-007); the 128M default made 500k-ticket runs I/O bound
+      - --innodb-buffer-pool-size=${TC_DB_BUFFER_POOL:-2G}
+    environment:
+      MARIADB_ROOT_PASSWORD: ${TC_DB_ROOT_PASSWORD:-tc_dev_root_only}
+      MARIADB_AUTO_UPGRADE: "1"
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  redis-cache:
+    image: docker.io/redis:7-alpine
+  redis-queue:
+    image: docker.io/redis:7-alpine
+  redis-socketio:
+    image: docker.io/redis:7-alpine
+  bench:
+    image: docker.io/frappe/bench:latest
+    command: sleep infinity
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    environment:
+      SHELL: /bin/bash
+      TC_DB_ROOT_PASSWORD: ${TC_DB_ROOT_PASSWORD:-tc_dev_root_only}
+      TC_ADMIN_PASSWORD: ${TC_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ../../:/workspace
+      - bench-data:/home/frappe/bench-vol
+    working_dir: /home/frappe
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:9000:9000"
+volumes:
+  mariadb-data:
+  bench-data:

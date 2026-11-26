@@ -1,0 +1,164 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ticket",
+  "lifecycle_segment",
+  "metric",
+  "policy",
+  "calendar",
+  "state",
+  "started_at",
+  "due_at",
+  "target_minutes",
+  "consumed_minutes",
+  "running_since",
+  "pause_reason",
+  "met_at",
+  "breached_at",
+  "instance_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "ticket",
+   "fieldtype": "Link",
+   "label": "Ticket",
+   "options": "TC Ticket",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "lifecycle_segment",
+   "fieldtype": "Int",
+   "label": "Lifecycle Segment",
+   "default": "1"
+  },
+  {
+   "fieldname": "metric",
+   "fieldtype": "Select",
+   "label": "Metric",
+   "options": "First Response\nResolution",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "policy",
+   "fieldtype": "Link",
+   "label": "Policy",
+   "options": "TC SLA Policy",
+   "reqd": 1
+  },
+  {
+   "fieldname": "calendar",
+   "fieldtype": "Link",
+   "label": "Calendar",
+   "options": "TC Working Calendar",
+   "reqd": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "label": "State",
+   "options": "Running\nPaused\nMet\nBreached\nCancelled",
+   "reqd": 1,
+   "default": "Running",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Started At"
+  },
+  {
+   "fieldname": "due_at",
+   "fieldtype": "Datetime",
+   "label": "Due At",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "target_minutes",
+   "fieldtype": "Int",
+   "label": "Target Minutes"
+  },
+  {
+   "fieldname": "consumed_minutes",
+   "fieldtype": "Int",
+   "label": "Consumed Minutes",
+   "default": "0",
+   "description": "Business minutes consumed before the current running stretch"
+  },
+  {
+   "fieldname": "running_since",
+   "fieldtype": "Datetime",
+   "label": "Running Since"
+  },
+  {
+   "fieldname": "pause_reason",
+   "fieldtype": "Small Text",
+   "label": "Pause Reason"
+  },
+  {
+   "fieldname": "met_at",
+   "fieldtype": "Datetime",
+   "label": "Met At"
+  },
+  {
+   "fieldname": "breached_at",
+   "fieldtype": "Datetime",
+   "label": "Breached At"
+  },
+  {
+   "fieldname": "instance_key",
+   "fieldtype": "Data",
+   "label": "Instance Key",
+   "unique": 1,
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TC Ticketing",
+ "name": "TC Ticket SLA Instance",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 0,
+   "report": 0,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC User"
+  },
+  {
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 0,
+   "report": 0,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "autoname": "format:TCSLA-{########}"
+}

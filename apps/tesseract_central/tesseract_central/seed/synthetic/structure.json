@@ -1,0 +1,29 @@
+{
+ "_comment": "SYNTHETIC structure for development/tests. Department labels are the real labels from the handoff (section 2.3); every person is fictional. Teams are suggestions and stay Draft until management confirms them.",
+ "organisations": [
+  {"org_code": "TESSERACT-GROUP", "org_name": "Tesseract Esports (Group)", "org_type": "Group"},
+  {"org_code": "TESSERACT", "org_name": "Tesseract", "org_type": "Business Unit", "parent": "TESSERACT-GROUP"},
+  {"org_code": "SKWAD", "org_name": "SKWAD", "org_type": "Business Unit", "parent": "TESSERACT-GROUP"},
+  {"org_code": "IXG", "org_name": "IXG", "org_type": "Business Unit", "parent": "TESSERACT-GROUP"}
+ ],
+ "regions": [
+  {"region_code": "IN", "region_name": "India", "country": "India", "timezone": "Asia/Kolkata"},
+  {"region_code": "ID", "region_name": "Indonesia", "country": "Indonesia", "timezone": "Asia/Jakarta"}
+ ],
+ "departments": [
+  "Content", "Engineering", "Live Production", "Broadcast", "Projects", "Broadcast Engineering", "C-Level",
+  "Operations", "Finance", "Finance and Operation", "LOPS", "Talent", "BD", "Legal", "QA"
+ ],
+ "teams": {
+  "Content": ["Graphic Design", "Broadcast Graphics", "3D", "Motion", "Video", "Social Media", "UI/UX"],
+  "Engineering": ["Software", "Frontend", "Network", "Program Management"],
+  "Live Production": ["Broadcast Operations", "Game Observing", "Game Direction", "XPression", "Replay"],
+  "Projects": ["PMO", "Project Finance", "Project Operations"]
+ },
+ "shared_departments": {
+  "Engineering": ["TESSERACT", "SKWAD", "IXG"],
+  "Live Production": ["TESSERACT", "SKWAD", "IXG"],
+  "Content": ["TESSERACT", "SKWAD"]
+ },
+ "default_scope_organisation": "TESSERACT"
+}

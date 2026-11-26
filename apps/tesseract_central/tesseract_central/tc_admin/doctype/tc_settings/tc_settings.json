@@ -1,0 +1,272 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 17:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_files",
+  "allowed_extensions",
+  "max_attachment_mb",
+  "sb_lists",
+  "count_cap",
+  "default_page_size",
+  "max_page_size",
+  "export_max_rows",
+  "sb_inputs",
+  "max_description_chars",
+  "max_body_chars",
+  "max_reason_chars",
+  "max_field_text_chars",
+  "max_custom_json_kb",
+  "sb_retention",
+  "idempotency_retention_days",
+  "outbox_delivered_days",
+  "outbox_dead_days",
+  "retention_batch",
+  "sb_jobs",
+  "outbox_max_attempts",
+  "outbox_batch",
+  "sweep_batch",
+  "sb_rate",
+  "default_rate_limit",
+  "default_rate_window_seconds",
+  "rate_limits",
+  "sb_import",
+  "import_max_rows",
+  "import_max_mb",
+  "import_profile_json"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_files",
+   "fieldtype": "Section Break",
+   "label": "Attachments"
+  },
+  {
+   "fieldname": "allowed_extensions",
+   "fieldtype": "Small Text",
+   "label": "Allowed Extensions",
+   "description": "Comma separated file extensions that may be uploaded"
+  },
+  {
+   "fieldname": "max_attachment_mb",
+   "fieldtype": "Int",
+   "label": "Max Attachment Mb",
+   "description": "Largest upload in megabytes"
+  },
+  {
+   "fieldname": "sb_lists",
+   "fieldtype": "Section Break",
+   "label": "Lists and exports"
+  },
+  {
+   "fieldname": "count_cap",
+   "fieldtype": "Int",
+   "label": "Count Cap",
+   "description": "Lists show an exact count up to this number, then N+"
+  },
+  {
+   "fieldname": "default_page_size",
+   "fieldtype": "Int",
+   "label": "Default Page Size",
+   "description": "Rows per page when the client does not ask"
+  },
+  {
+   "fieldname": "max_page_size",
+   "fieldtype": "Int",
+   "label": "Max Page Size",
+   "description": "Largest page a client may request"
+  },
+  {
+   "fieldname": "export_max_rows",
+   "fieldtype": "Int",
+   "label": "Export Max Rows",
+   "description": "Largest CSV export"
+  },
+  {
+   "fieldname": "sb_inputs",
+   "fieldtype": "Section Break",
+   "label": "Input limits"
+  },
+  {
+   "fieldname": "max_description_chars",
+   "fieldtype": "Int",
+   "label": "Max Description Chars",
+   "description": "Ticket description"
+  },
+  {
+   "fieldname": "max_body_chars",
+   "fieldtype": "Int",
+   "label": "Max Body Chars",
+   "description": "Comment / evidence"
+  },
+  {
+   "fieldname": "max_reason_chars",
+   "fieldtype": "Int",
+   "label": "Max Reason Chars",
+   "description": "Reason fields"
+  },
+  {
+   "fieldname": "max_field_text_chars",
+   "fieldtype": "Int",
+   "label": "Max Field Text Chars",
+   "description": "Custom text field"
+  },
+  {
+   "fieldname": "max_custom_json_kb",
+   "fieldtype": "Int",
+   "label": "Max Custom Json Kb",
+   "description": "Custom field payload, kilobytes"
+  },
+  {
+   "fieldname": "sb_retention",
+   "fieldtype": "Section Break",
+   "label": "Retention of technical records"
+  },
+  {
+   "fieldname": "idempotency_retention_days",
+   "fieldtype": "Int",
+   "label": "Idempotency Retention Days",
+   "description": "Request-replay records"
+  },
+  {
+   "fieldname": "outbox_delivered_days",
+   "fieldtype": "Int",
+   "label": "Outbox Delivered Days",
+   "description": "Delivered notifications"
+  },
+  {
+   "fieldname": "outbox_dead_days",
+   "fieldtype": "Int",
+   "label": "Outbox Dead Days",
+   "description": "Undeliverable notifications"
+  },
+  {
+   "fieldname": "retention_batch",
+   "fieldtype": "Int",
+   "label": "Retention Batch",
+   "description": "Rows deleted per run"
+  },
+  {
+   "fieldname": "sb_jobs",
+   "fieldtype": "Section Break",
+   "label": "Background jobs"
+  },
+  {
+   "fieldname": "outbox_max_attempts",
+   "fieldtype": "Int",
+   "label": "Outbox Max Attempts",
+   "description": "Delivery attempts before a notification is marked dead"
+  },
+  {
+   "fieldname": "outbox_batch",
+   "fieldtype": "Int",
+   "label": "Outbox Batch",
+   "description": "Notifications per run"
+  },
+  {
+   "fieldname": "sweep_batch",
+   "fieldtype": "Int",
+   "label": "Sweep Batch",
+   "description": "SLA / escalation rows per run"
+  },
+  {
+   "fieldname": "sb_rate",
+   "fieldtype": "Section Break",
+   "label": "Rate limits (per user)"
+  },
+  {
+   "fieldname": "default_rate_limit",
+   "fieldtype": "Int",
+   "label": "Default Rate Limit",
+   "description": "Requests per window for buckets not listed below"
+  },
+  {
+   "fieldname": "default_rate_window_seconds",
+   "fieldtype": "Int",
+   "label": "Default Rate Window Seconds",
+   "description": "Window length in seconds"
+  },
+  {
+   "fieldname": "rate_limits",
+   "fieldtype": "Table",
+   "label": "Rate Limits",
+   "options": "TC Rate Limit"
+  },
+  {
+   "fieldname": "sb_import",
+   "fieldtype": "Section Break",
+   "label": "Workbook import"
+  },
+  {
+   "fieldname": "import_max_rows",
+   "fieldtype": "Int",
+   "label": "Import Max Rows",
+   "description": "Rows per sheet"
+  },
+  {
+   "fieldname": "import_max_mb",
+   "fieldtype": "Int",
+   "label": "Import Max Mb",
+   "description": "Workbook size in megabytes"
+  },
+  {
+   "fieldname": "import_profile_json",
+   "fieldtype": "Long Text",
+   "label": "Import Profile Json",
+   "description": "Sheet names, column roles, match-status mapping and truthy flag values (JSON)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-26 17:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TC Admin",
+ "name": "TC Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 0,
+   "report": 0,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Ticket Configurator"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 0,
+   "report": 0,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Org Admin"
+  },
+  {
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 0,
+   "report": 0,
+   "email": 0,
+   "print": 0,
+   "share": 0,
+   "role": "TC Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,48 @@
+{
+ "categories": [
+  {"category_code": "work", "category_label": "Work"},
+  {"category_code": "projects", "category_label": "Projects"},
+  {"category_code": "engineering", "category_label": "Engineering"},
+  {"category_code": "it-support", "category_label": "IT support"},
+  {"category_code": "creative", "category_label": "Creative"},
+  {"category_code": "hr", "category_label": "HR"},
+  {"category_code": "finance", "category_label": "Finance"},
+  {"category_code": "operations", "category_label": "Operations"},
+  {"category_code": "client", "category_label": "Client"},
+  {"category_code": "performance", "category_label": "Performance"},
+  {"category_code": "management", "category_label": "Management / compliance"}
+ ],
+ "workflow": "tc-standard-v1",
+ "types": [
+  {"type_code": "task", "type_label": "Task", "category": "work", "is_active": 1, "default_priority": "Medium", "default_visibility": "Unit", "fields": []},
+  {"type_code": "sub-task", "type_label": "Sub-task", "category": "work", "is_active": 1, "default_priority": "Medium", "default_visibility": "Unit", "fields": []},
+  {"type_code": "deliverable", "type_label": "Deliverable", "category": "work", "is_active": 1, "default_priority": "Medium", "default_visibility": "Unit", "requires_acceptance_criteria": 1, "allows_client_visibility": 1,
+   "fields": [{"field_key": "deliverable_format", "field_label": "Deliverable format", "field_type": "Text"}]},
+  {"type_code": "support-request", "type_label": "Support request", "category": "it-support", "is_active": 1, "default_priority": "Medium", "default_visibility": "Unit",
+   "fields": [
+    {"field_key": "affected_service", "field_label": "Affected service / asset", "field_type": "Text", "is_required": 1},
+    {"field_key": "location", "field_label": "Location", "field_type": "Text"}]},
+  {"type_code": "technical-incident", "type_label": "Technical incident", "category": "engineering", "is_active": 1, "default_priority": "High", "default_visibility": "Unit",
+   "fields": [
+    {"field_key": "severity", "field_label": "Severity", "field_type": "Choice", "is_required": 1, "choices": "Sev1\nSev2\nSev3", "is_filterable": 1},
+    {"field_key": "affected_system", "field_label": "Affected system", "field_type": "Text", "is_required": 1},
+    {"field_key": "impact", "field_label": "Impact", "field_type": "Text"}]},
+  {"type_code": "bug", "type_label": "Bug", "category": "engineering", "is_active": 1, "default_priority": "Medium", "default_visibility": "Unit",
+   "fields": [
+    {"field_key": "steps_to_reproduce", "field_label": "Steps to reproduce", "field_type": "Text", "is_required": 1},
+    {"field_key": "expected_result", "field_label": "Expected result", "field_type": "Text"},
+    {"field_key": "affected_version", "field_label": "Affected version", "field_type": "Text"}]},
+  {"type_code": "change-request", "type_label": "Change request", "category": "projects", "is_active": 1, "default_priority": "Medium", "default_visibility": "Project", "requires_acceptance_criteria": 1,
+   "fields": [{"field_key": "scope_impact", "field_label": "Scope impact", "field_type": "Text", "is_required": 1}]},
+  {"type_code": "design-request", "type_label": "Design request", "category": "creative", "is_active": 1, "default_priority": "Medium", "default_visibility": "Unit", "allows_client_visibility": 1,
+   "fields": [
+    {"field_key": "target_channel", "field_label": "Target channel", "field_type": "Choice", "choices": "Broadcast\nSocial\nPrint\nWeb"},
+    {"field_key": "needed_by", "field_label": "Needed by", "field_type": "Date"}]},
+  {"type_code": "client-service-request", "type_label": "Client service request", "category": "client", "is_active": 1, "default_priority": "Medium", "default_visibility": "Project", "allows_client_visibility": 1,
+   "fields": [{"field_key": "client_reference", "field_label": "Client reference", "field_type": "Text"}]},
+  {"type_code": "employee-grievance", "type_label": "Employee grievance (placeholder - disabled)", "category": "hr", "is_active": 0, "default_priority": "Medium", "default_visibility": "Restricted", "fields": []},
+  {"type_code": "leave-request", "type_label": "Leave request (placeholder - disabled)", "category": "hr", "is_active": 0, "default_priority": "Medium", "default_visibility": "Participants", "fields": []},
+  {"type_code": "expense-reimbursement", "type_label": "Expense reimbursement (placeholder - disabled)", "category": "finance", "is_active": 0, "default_priority": "Medium", "default_visibility": "Participants", "fields": []},
+  {"type_code": "purchase-request", "type_label": "Purchase request (placeholder - disabled)", "category": "finance", "is_active": 0, "default_priority": "Medium", "default_visibility": "Participants", "fields": []}
+ ]
+}

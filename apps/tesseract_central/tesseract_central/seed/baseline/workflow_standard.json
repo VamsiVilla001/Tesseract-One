@@ -1,0 +1,43 @@
+{
+ "workflow_code": "tc-standard",
+ "version": 1,
+ "title": "Standard work lifecycle",
+ "description": "Baseline lifecycle from handoff section 6.4. Editable only by publishing a new version.",
+ "states": [
+  {"state_key": "draft", "label": "Draft", "state_group": "Draft", "is_initial": 1},
+  {"state_key": "open", "label": "Open", "state_group": "Open"},
+  {"state_key": "assigned", "label": "Assigned", "state_group": "Assigned"},
+  {"state_key": "in_progress", "label": "In Progress", "state_group": "In Progress"},
+  {"state_key": "blocked", "label": "Blocked", "state_group": "Blocked"},
+  {"state_key": "on_hold", "label": "On Hold", "state_group": "On Hold"},
+  {"state_key": "review", "label": "In Review", "state_group": "Review"},
+  {"state_key": "resolved", "label": "Resolved", "state_group": "Resolved", "counts_as_delivery": 1},
+  {"state_key": "closed", "label": "Closed", "state_group": "Closed", "is_terminal": 1, "counts_as_delivery": 1},
+  {"state_key": "cancelled", "label": "Cancelled", "state_group": "Cancelled", "is_terminal": 1},
+  {"state_key": "rejected", "label": "Rejected", "state_group": "Rejected", "is_terminal": 1},
+  {"state_key": "duplicate", "label": "Duplicate", "state_group": "Duplicate", "is_terminal": 1}
+ ],
+ "transitions": [
+  {"action_key": "submit", "label": "Submit", "from_state": "draft", "to_state": "open", "allowed_actors": "Requester", "stamp_field": "submitted_at"},
+  {"action_key": "cancel", "label": "Cancel", "from_state": "draft", "to_state": "cancelled", "allowed_actors": "Requester", "requires_reason": 1},
+  {"action_key": "assign", "label": "Assign", "from_state": "open", "to_state": "assigned", "allowed_actors": "Ticket Manager", "effect": "Assign Owner", "stamp_field": "assigned_at"},
+  {"action_key": "reassign", "label": "Reassign", "from_state": "assigned", "to_state": "assigned", "allowed_actors": "Ticket Manager,Accountable Owner", "requires_reason": 1, "effect": "Assign Owner", "stamp_field": "assigned_at"},
+  {"action_key": "transfer", "label": "Transfer ownership", "from_state": "in_progress", "to_state": "assigned", "allowed_actors": "Ticket Manager,Accountable Owner", "requires_reason": 1, "effect": "Assign Owner", "stamp_field": "assigned_at"},
+  {"action_key": "accept", "label": "Accept and start", "from_state": "assigned", "to_state": "in_progress", "allowed_actors": "Accountable Owner", "effect": "Accept Assignment", "requires_owner": 1},
+  {"action_key": "decline", "label": "Decline assignment", "from_state": "assigned", "to_state": "open", "allowed_actors": "Accountable Owner", "requires_reason": 1, "effect": "Decline Assignment"},
+  {"action_key": "block", "label": "Mark blocked", "from_state": "in_progress", "to_state": "blocked", "allowed_actors": "Accountable Owner,Assignee,Ticket Manager", "requires_reason": 1},
+  {"action_key": "unblock", "label": "Unblock", "from_state": "blocked", "to_state": "in_progress", "allowed_actors": "Accountable Owner,Assignee,Ticket Manager", "requires_blockers_clear": 1},
+  {"action_key": "hold", "label": "Put on hold", "from_state": "in_progress", "to_state": "on_hold", "allowed_actors": "Ticket Manager", "requires_reason": 1},
+  {"action_key": "resume", "label": "Resume", "from_state": "on_hold", "to_state": "in_progress", "allowed_actors": "Ticket Manager,Accountable Owner"},
+  {"action_key": "submit_review", "label": "Submit for review", "from_state": "in_progress", "to_state": "review", "allowed_actors": "Accountable Owner,Assignee", "requires_evidence": 1, "requires_blockers_clear": 1, "effect": "Request Review", "stamp_field": "review_submitted_at"},
+  {"action_key": "approve", "label": "Accept and resolve", "from_state": "review", "to_state": "resolved", "allowed_actors": "Reviewer,Approver", "separation_of_duties": 1, "requires_children_done": 1, "effect": "Record Approval", "stamp_field": "resolved_at"},
+  {"action_key": "request_rework", "label": "Request rework", "from_state": "review", "to_state": "in_progress", "allowed_actors": "Reviewer,Approver", "requires_reason": 1, "separation_of_duties": 1, "effect": "Record Rework"},
+  {"action_key": "close", "label": "Close", "from_state": "resolved", "to_state": "closed", "allowed_actors": "Requester,Ticket Manager", "requires_children_done": 1, "stamp_field": "closed_at"},
+  {"action_key": "reopen", "label": "Reopen", "from_state": "resolved", "to_state": "in_progress", "allowed_actors": "Requester,Ticket Manager", "requires_reason": 1, "starts_new_segment": 1},
+  {"action_key": "reopen_closed", "label": "Reopen closed ticket", "from_state": "closed", "to_state": "in_progress", "allowed_actors": "Ticket Manager", "requires_reason": 1, "starts_new_segment": 1},
+  {"action_key": "cancel", "label": "Cancel", "from_state": "open", "to_state": "cancelled", "allowed_actors": "Requester,Ticket Manager", "requires_reason": 1},
+  {"action_key": "cancel", "label": "Cancel", "from_state": "assigned", "to_state": "cancelled", "allowed_actors": "Requester,Ticket Manager", "requires_reason": 1},
+  {"action_key": "reject", "label": "Reject", "from_state": "open", "to_state": "rejected", "allowed_actors": "Ticket Manager", "requires_reason": 1},
+  {"action_key": "mark_duplicate", "label": "Mark duplicate", "from_state": "open", "to_state": "duplicate", "allowed_actors": "Ticket Manager", "requires_reason": 1}
+ ]
+}
